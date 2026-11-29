@@ -118,10 +118,10 @@
     },
     {
       "@type": "Question",
-      "name": "\"Is the weekly target guaranteed?\"",
+      "name": "\"Are results guaranteed?\"",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No, and you should be wary of anyone who says otherwise. Weekly targets are based on more than three years of live historical performance. Trading carries risk and past results are not a guarantee of future returns. What is engineered is consistent, disciplined execution, and the 84% live track record is the evidence for it."
+        "text": "No, and you should be wary of anyone who says otherwise. Performance figures come from historical backtesting, and past results are not a guarantee of future returns. Trading carries risk, and live outcomes vary with market conditions, broker and configuration. What is engineered is consistent, disciplined execution."
       }
     },
     {
@@ -129,7 +129,7 @@
       "name": "\"What happens in a bad week?\"",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The same thing that happens in a good week: the rules hold. Automatic stop-losses, breakeven triggers and drawdown limits are enforced on every position, so a bad run is contained rather than left to compound. They reduce exposure; they do not remove risk, and no trade is ever certain. Of 185 live weeks, 16 fell below target. None of them were allowed to become a disaster."
+        "text": "The same thing that happens in a good week: the rules hold. Automatic stop-losses, breakeven triggers and drawdown limits are enforced on every position, so a bad run is contained rather than left to compound. They reduce exposure; they do not remove risk, and no trade is ever certain. Of 185 backtested weeks, 16 fell below target. None of them were allowed to become a disaster."
       }
     },
     {
@@ -638,7 +638,7 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
   .wrap{padding:0 18px}
   .sec-sub{font-size:15px}
   #stop{bottom:18px;right:18px;width:42px;height:42px}
-  .findit,.stepgrid,.stat-row,.pairs-grid,.perf-detail-grid,.ind-grid,.cards-row{grid-template-columns:1fr}
+  .findit,.stepgrid,.pairs-grid,.perf-detail-grid,.ind-grid,.cards-row{grid-template-columns:1fr}
 }
 /* narrowest phones: stack the lockup onto two lines rather than clipping it */
 @media(max-width:400px){
@@ -649,6 +649,11 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
 /* drawdown shown alongside any published win-rate figure */
 .dd-note{font-size:12px;line-height:1.65;color:var(--t3);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .dd-note a{color:var(--blu);font-weight:600}
+
+.sig-line{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1200px,88%);height:1px;background:linear-gradient(90deg,transparent,var(--line2) 15%,var(--line2) 85%,transparent);pointer-events:none;z-index:1}
+.sig-line i{position:absolute;top:-1.5px;left:0;width:60px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--blu2),transparent);animation:sigRun 7s linear infinite;opacity:.8}
+@keyframes sigRun{from{left:0}to{left:calc(100% - 60px)}}
+@media(prefers-reduced-motion:reduce){.sig-line i{display:none}}
 </style>
 </head>
 <body>
@@ -711,7 +716,7 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
     <div class="crumb"><a href="index.html">Home</a><span>/</span>Explore Kognar Engine</div>
     <span class="kicker">The Case for Automation</span>
     <h1 class="sec-title">Manual Trading Had Its Era.<br><span class="g">This Is What Comes Next.</span></h1>
-    <p class="lede">The future of wealth creation is being shaped by technology. Here is why the traders who understand that are handing execution to systems, and why the ones who don't are quietly falling behind.</p>
+    <p class="lede">The future of trading is being shaped by technology. Here is why the traders who understand that are handing execution to systems, and why the ones who don't are quietly falling behind.</p>
     <div class="ex-toc">
       <a href="#shift">The shift</a><a href="#compare">Manual vs automated</a><a href="#discipline">Discipline</a><a href="#coverage">Coverage</a><a href="#proof">The proof</a><a href="#objections">Objections</a>
     </div>
@@ -725,8 +730,8 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
       <span class="kicker">01 &middot; The Shift</span>
       <h2 class="sec-title">The market didn't change.<br><span class="g">The tools did.</span></h2>
       <p class="lead">For most of trading history, the edge belonged to whoever could sit in front of the screen longest, stay calm under pressure, and follow their own rules without flinching. Almost nobody can do all three. That was the ceiling, and it wasn't a market ceiling, it was a human one.</p>
-      <p>Automation removes that ceiling. An AI-powered bot doesn't get tired at hour six. It doesn't widen a stop-loss because a trade "feels" like it will turn around. It doesn't skip the London open because it went to bed late. It runs a proven strategy exactly as written, every session, every week, for as long as you let it.</p>
-      <p>Institutions worked this out years ago; the majority of their volume has been executed by systems for a long time. What has changed is access. <b>Kognar Engine puts institutional-grade execution in the hands of an individual with a MetaTrader or TradingView account.</b> That is the whole shift, and it is the reason we built it.</p>
+      <p>Automation removes that ceiling. An AI-powered bot doesn't get tired at hour six. It doesn't widen a stop-loss because a trade "feels" like it will turn around. It doesn't skip the London open because it went to bed late. It runs a tested strategy exactly as written, every session, every week, for as long as you let it.</p>
+      <p>Institutions worked this out years ago; the majority of their volume has been executed by systems for a long time. What has changed is access. <b>Kognar Engine puts disciplined, systematic execution in the hands of an individual with a MetaTrader or TradingView account.</b> That is the whole shift, and it is the reason we built it.</p>
     </div>
   </div>
 </section>
@@ -754,10 +759,10 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
         <ul>
           <li>Emotionless execution, every entry, stop and exit is placed by rule, with no hesitation and no override.</li>
           <li>Disciplined risk enforced on every position: strict risk-per-trade, automatic stop-losses, breakeven triggers. No exceptions.</li>
-          <li>Always-on coverage across London, New York and Asian sessions. Opportunities are captured while you sleep, work, or live.</li>
+          <li>Always-on coverage across London, New York and Asian sessions. The market is monitored while you sleep, work, or live.</li>
           <li>Millisecond execution the instant conditions meet strategy criteria.</li>
           <li>Same rules, same discipline, every week. No off-days, no revenge trades.</li>
-          <li>Fully auditable: 185 weeks of live, week-by-week results, 156 on target, 13 above, 16 below.</li>
+          <li>Fully transparent: 185 backtested weeks shown week by week, 156 on target, 13 above, 16 below.</li>
         </ul>
       </div>
     </div>
@@ -782,7 +787,7 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
       <span class="kicker">04 &middot; Coverage</span>
       <h2 class="sec-title">Three sessions.<br><span class="g">Zero missed.</span></h2>
       <p class="lead">The forex market runs around the clock, and the most decisive moves rarely wait for a convenient hour in your time zone. A manual trader picks one window and hopes the market cooperates. A Kognar bot doesn't pick, it covers London, New York and Asia, and runs multiple concurrent strategies across forex, crypto and futures at the same time, a level of coverage no human trader can physically replicate.</p>
-      <p>Packages from $1,000 add a dedicated Gold (XAUUSD) bot, one of the highest-return instruments available, properly capitalised so it can be traded without unnecessary account risk. Weekly targets are structured to compound, so your returns grow as your account grows.</p>
+      <p>Packages from $1,100 add Gold (XAUUSD) trading, one of the world&rsquo;s most actively traded markets, properly capitalised so it can be traded without unnecessary account risk. Position sizing adapts to your account balance, so exposure stays proportionate as your account changes.</p>
     </div>
     <div class="ex-steps">
       <div class="step rv d1"><div class="step-n">LONDON</div><h3>The open, covered.</h3><p>Early-session volatility is where a large share of daily range is set. The bot is already positioned by rule when it happens.</p></div>
@@ -796,18 +801,18 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
   <div class="wrap">
     <div class="ex-block rv center">
       <span class="kicker">05 &middot; The Proof</span>
-      <h2 class="sec-title">Not a projection.<br><span class="g">A record.</span></h2>
-      <p class="lead">Anyone can describe a strategy. Very few can show three years of it, week by week, without editing out the bad ones. Here is ours, including the weeks that fell short.</p>
+      <h2 class="sec-title">Tested in full.<br><span class="g">Shown in full.</span></h2>
+      <p class="lead">Anyone can describe a strategy. Very few will show 185 weeks of testing, week by week, without editing out the bad ones. Here is ours, including the weeks that fell short.</p>
     </div>
     <div class="stat-row rv d1">
-      <div class="stat-cell"><div class="stat-v green">84%</div><div class="stat-l">Overall Win Rate</div></div>
-      <div class="stat-cell"><div class="stat-v">185</div><div class="stat-l">Weeks Tracked</div></div>
+      <div class="stat-cell"><div class="stat-v green">84%</div><div class="stat-l">Backtested Win Rate</div></div>
+      <div class="stat-cell"><div class="stat-v">185</div><div class="stat-l">Weeks Tested</div></div>
       <div class="stat-cell"><div class="stat-v blue">156</div><div class="stat-l">Weeks Hit Target</div></div>
       <div class="stat-cell"><div class="stat-v">7</div><div class="stat-l">Best Win Streak (weeks)</div></div>
     </div>
     <div class="ex-block rv d2"><p class="dd-note">Recorded over the same 185 weeks: average drawdown 2%, worst monthly drawdown 7.32%. A win rate without its drawdown is not a complete picture. <a href="performance.html">See the full record</a>.</p></div>
     <div class="ex-block rv d2">
-      <p>A "below target" week does not mean a losing week. It means the bot did not reach its full weekly target but still generated returns. In over three years of live trading, only 16 of 185 weeks fell below target. That is the number worth remembering, not because it is perfect, but because it is honest, and because it was produced by a system that never once deviated from its rules.</p>
+      <p>A "below target" week does not mean a losing week. It means the bot did not reach its full weekly target. Across 185 backtested weeks, only 16 fell below target. That is the number worth remembering, not because it is perfect, but because it is honest, and because it was produced by a system that never once deviated from its rules.</p>
     </div>
     <div class="cta-row rv d3"><a class="btn btn-g" href="performance.html">See the full performance data <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
@@ -821,8 +826,8 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
     </div>
     <div class="faq-wrap rv d1" style="margin-inline:auto">
       <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" onclick="toggleFaq(this)">"I've never traded. Isn't this for experts?" <span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a">No experience is needed. The bot handles all execution automatically. You need a MetaTrader 5 or MT4 account and a broker, and our team walks you through the full setup during onboarding. If anything, a beginner benefits most, there are no bad habits to unlearn.</div></div>
-      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" onclick="toggleFaq(this)">"Is the weekly target guaranteed?" <span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a">No, and you should be wary of anyone who says otherwise. Weekly targets are based on more than three years of live historical performance. Trading carries risk and past results are not a guarantee of future returns. What is engineered is consistent, disciplined execution, and the 84% live track record is the evidence for it.</div></div>
-      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" onclick="toggleFaq(this)">"What happens in a bad week?" <span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a">The same thing that happens in a good week: the rules hold. Automatic stop-losses, breakeven triggers and drawdown limits are enforced on every position, so a bad run is contained rather than left to compound. They reduce exposure; they do not remove risk, and no trade is ever certain. Of 185 live weeks, 16 fell below target. None of them were allowed to become a disaster.</div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" onclick="toggleFaq(this)">"Are results guaranteed?" <span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a">No, and you should be wary of anyone who says otherwise. Performance figures come from historical backtesting, and past results are not a guarantee of future returns. Trading carries risk, and live outcomes vary with market conditions, broker and configuration. What is engineered is consistent, disciplined execution.</div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" onclick="toggleFaq(this)">"What happens in a bad week?" <span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a">The same thing that happens in a good week: the rules hold. Automatic stop-losses, breakeven triggers and drawdown limits are enforced on every position, so a bad run is contained rather than left to compound. They reduce exposure; they do not remove risk, and no trade is ever certain. Of 185 backtested weeks, 16 fell below target. None of them were allowed to become a disaster.</div></div>
       <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" onclick="toggleFaq(this)">"Why not just learn to trade manually?" <span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a">You can, and many people spend years doing it. But skill was never the hard part; discipline was. Automation doesn't replace learning, it replaces the part of trading that even skilled humans reliably get wrong: sizing, patience and consistency, session after session.</div></div>
       <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" onclick="toggleFaq(this)">"Which platform should I choose?" <span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a">MT5/MT4 bots run directly on your MetaTrader terminal for full automation with broker-level execution. TradingView bots run natively in your browser with no extra software, at $100 more for the added platform flexibility. Indicators suit traders who want AI signal assistance while keeping manual control.</div></div>
     </div>
@@ -832,27 +837,28 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
 <section class="cta-band">
   <div class="wrap center">
     <div class="rv"><span class="kicker">Take the Next Step</span></div>
-    <h2 class="sec-title rv d1" style="font-size:clamp(30px,4.8vw,52px)">Trade Smarter.<br><span class="g">Generational Wealth Starts Here.</span></h2>
-    <p class="sec-sub rv d2" style="margin-inline:auto">The future of wealth creation is being shaped by technology.</p>
+    <h2 class="sec-title rv d1" style="font-size:clamp(30px,4.8vw,52px)">Trade Smarter.<br><span class="g">Let the Engine Do the Work.</span></h2>
+    <p class="sec-sub rv d2" style="margin-inline:auto">The future of trading is being shaped by technology.</p>
     <div class="rv d3 cta-row">
       <a class="btn btn-g btn-lg" href="packages.html">Get Started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-o btn-lg" href="index.html#contact">Talk to Us</a>
     </div>
+    <p class="rv d3" style="max-width:720px;margin:26px auto 0;font-size:12px;line-height:1.65;color:var(--t3)"><b>Risk notice:</b> Trading financial instruments involves substantial risk of loss. Kognar Engine by Corvanta provides software tools only, not financial advice. Past performance does not guarantee future results. 18+ only. <a href="legal.html#disclaimer" style="color:inherit;text-decoration:underline">Full risk disclosure</a>.</p>
   </div>
 </section>
 
 </main>
 <footer class="zone-dark" style="background:#04101F">
-  <div class="f-sphere" aria-hidden="true"><canvas class="pv-orb" data-density="380" data-speed=".4" aria-label="Kognar Engine rotating sphere"></canvas></div>
+  <div class="f-sphere" aria-hidden="true"><canvas data-kweb="footer" style="width:100%;height:100%;display:block"></canvas></div>
   <div class="wrap">
     <div class="f-grid">
       <div class="f-brand">
         <div class="f-logo"><img src="kognar-engine-icon.svg" width="34" height="34" loading="lazy" decoding="async" alt="Kognar Engine logo"><span class="f-name">KOGNAR ENGINE BY CORVANTA</span></div>
         <div class="f-motto">Trade Smarter</div>
-        <p class="f-desc">Intelligent automated trading systems built for ambitious individuals serious about long-term wealth creation.</p>
+        <p class="f-desc">Intelligent automated trading systems built for ambitious individuals serious about disciplined, long-term trading.</p>
         <div class="f-social">
           <a href="https://t.me/cateb007" target="_blank" rel="noopener" class="f-soc" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.48 14.697l-2.95-.924c-.64-.203-.655-.64.136-.948l11.57-4.46c.532-.194.998.13.826.883z"/></svg></a>
-          <a href="mailto:corvantasupportteam@gmail.com" class="f-soc" aria-label="Email support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></a>
+          <a href="mailto:corvantasupportteam@gmail.com?subject=Kognar%20Engine%20enquiry" class="f-soc" aria-label="Email support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></a>
         </div>
       </div>
       <div>
@@ -865,19 +871,19 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
       </div>
       <div>
         <p class="f-h">Support</p>
-        <ul class="f-ls"><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#contact">Contact Us</a></li><li><a href="https://t.me/cateb007" target="_blank">Telegram</a></li><li><a href="mailto:corvantasupportteam@gmail.com">Email Support</a></li></ul>
+        <ul class="f-ls"><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#contact">Contact Us</a></li><li><a href="https://t.me/cateb007" target="_blank">Telegram</a></li><li><a href="mailto:corvantasupportteam@gmail.com?subject=Kognar%20Engine%20enquiry">Email Support</a></li></ul>
       </div>
       <div>
         <p class="f-h">Legal</p>
-        <ul class="f-ls"><li><a href="legal.html">Terms of Service</a></li><li><a href="legal.html">Privacy Policy</a></li><li><a href="legal.html">Risk Disclaimer</a></li><li><a href="legal.html">License Agreement</a></li></ul>
+        <ul class="f-ls"><li><a href="legal.html#terms">Terms of Service</a></li><li><a href="legal.html#privacy">Privacy Policy</a></li><li><a href="legal.html#disclaimer">Risk Disclaimer</a></li><li><a href="legal.html#licence">Licence Agreement</a></li><li><a href="legal.html#refund">Refund &amp; Chargeback</a></li></ul>
       </div>
     </div>
     <div class="f-btm">
       <div class="f-brandline">
         <img class="f-wordmark" src="corvanta-wordmark-dark.svg" width="760" height="180" loading="lazy" decoding="async" alt="Corvanta wordmark">
-        <p class="f-copy">&copy; 2025 Corvanta. All rights reserved. Kognar Engine is built and operated by Corvanta.</p>
+        <p class="f-copy">&copy; 2026 Corvanta. All rights reserved. Kognar Engine is built and operated by Corvanta, a software company of Vaneguard Group.</p>
       </div>
-      <p class="f-mini">Risk Disclaimer: Trading in financial markets involves substantial risk of loss and is not suitable for all investors. Automated trading systems do not guarantee profits. Past performance is not indicative of future results. Weekly targets are based on historical data, and actual results may vary. "Below target" weeks indicate the bot did not reach its full weekly target but did not necessarily result in a net loss. Only invest capital you can afford to lose. Corvanta does not provide regulated financial advice.</p>
+      <p class="f-mini">Risk Disclaimer: Trading in financial markets involves substantial risk of loss and is not suitable for all investors. Automated trading systems do not guarantee profits. Past performance is not indicative of future results. Performance figures shown on this site are derived from historical backtesting and simulated market conditions, and live results will vary. "Below target" weeks indicate the bot did not reach its full weekly target but did not necessarily result in a net loss. Only invest capital you can afford to lose. Corvanta does not provide regulated financial advice.</p>
     </div>
   </div>
 </footer>
@@ -1267,5 +1273,14 @@ document.addEventListener('DOMContentLoaded',function(){
 
 });
 </script>
+<script>
+{
+  var ss=[].slice.call(document.querySelectorAll('main section'));
+  ss.forEach(function(sec,n){if(n===0)return;var p=sec.previousElementSibling;if(!p||p.tagName!=='SECTION')return;
+    if(sec.classList.contains('zone-dark')||p.classList.contains('zone-dark')||sec.classList.contains('cta-band'))return;
+    var d=document.createElement('div');d.className='sig-line';d.setAttribute('aria-hidden','true');d.innerHTML='<i style="animation-delay:-'+(n*1.7)+'s"></i>';sec.insertBefore(d,sec.firstChild);});
+}
+</script>
+<script src="kweb.js"></script>
 </body>
 </html>
