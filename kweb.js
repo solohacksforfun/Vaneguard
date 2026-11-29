@@ -85,7 +85,7 @@ window.KWEB_MODULES=[{l:'Break of Structure',k:'Strategy'},{l:'APA',k:'Strategy'
 document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('canvas[data-kweb]').forEach(function(c){
     var m=c.getAttribute('data-kweb');
-    if(m==='hero'){var hr=c.closest('.hero'),stack=matchMedia('(max-width:999px)');KWeb(c,{nodes:window.KWEB_MODULES,theme:'light',labels:false,cycle:0,dim:.5,scale:.62,stretch:1.25,dust:160,dustSpread:.6,speed:.00007,fade:1.75,anchor:hr&&hr.querySelector('.h-gem')||c,clipTop:hr&&hr.querySelector('.hero-ticker'),drag:hr||c});}
+    if(m==='hero'){var hr=c.closest('.hero');KWeb(c,{nodes:window.KWEB_MODULES,theme:'light',labels:false,cycle:0,dim:.6,scale:.4,dust:90,dustSpread:.35,speed:.00007,drag:hr||c});}
     else if(m==='footer')KWeb(c,{nodes:window.KWEB_MODULES,theme:'dark',labels:false,cycle:0,dust:40,scale:.42,speed:.00008});
   });
 });
