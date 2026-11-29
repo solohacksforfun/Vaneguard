@@ -16,7 +16,9 @@
     for(var i=0;i<N;i++)pts.push(fib(N,(i*step)%N,1));
     var dsp=o.dustSpread||0.25;for(i=0;i<dc;i++)dust.push(fib(dc,i,1.22+((i*37)%10)/10*dsp));
     for(i=0;i<N;i++){var ds=[];for(var j=0;j<N;j++)if(j!==i){var a=pts[i],b=pts[j];ds.push([j,(a[0]-b[0])*(a[0]-b[0])+(a[1]-b[1])*(a[1]-b[1])+(a[2]-b[2])*(a[2]-b[2])]);}ds.sort(function(x,y){return x[1]-y[1];});for(var q=0;q<Math.min(3,ds.length);q++){var jj=ds[q][0];if(i<jj)edges.push([i,jj]);}}
-    function size(){var r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.max(1,W*d);cv.height=Math.max(1,H*d);ctx.setTransform(d,0,0,d,0,0);}
+    var AX=0,AY=0,AR=0,CT=0;function measure(){if(!o.anchor)return;var r=cv.getBoundingClientRect(),g=o.anchor.getBoundingClientRect();AX=g.left+g.width/2-r.left;AY=g.top+g.height/2-r.top;AR=g.width;CT=o.clipTop?Math.max(0,o.clipTop.getBoundingClientRect().bottom-r.top):0;}
+    function size(){var r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.max(1,W*d);cv.height=Math.max(1,H*d);ctx.setTransform(d,0,0,d,0,0);measure();}
+    if(o.anchor){var kwRo2=new ResizeObserver(size);kwRo2.observe(o.anchor);if(o.clipTop)kwRo2.observe(o.clipTop);}
     var kwRo=new ResizeObserver(size);kwRo.observe(cv);
     if('IntersectionObserver' in window){var kwIo=new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{threshold:0});kwIo.observe(cv);}
     function project(p,R,cx,cy){var cr=Math.cos(rot),sr=Math.sin(rot),x1=p[0]*cr+p[2]*sr,z1=-p[0]*sr+p[2]*cr,ct=Math.cos(tilt),st=Math.sin(tilt),y1=p[1]*ct-z1*st,z2=p[1]*st+z1*ct,f=3/(3+z2);return [cx+x1*R*f*SX,cy+y1*R*f,z2,f];}
@@ -30,7 +32,7 @@
     function dep(f){var d=(f-0.75)/0.75;return d<0?0:d>1?1:d;}
     function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);}
     function draw(dt){
-      ctx.clearRect(0,0,W,H);var DIM=o.dim||1;ctx.globalAlpha=DIM;var cx=W/2,cy=H/2,R=Math.min(W,H)*(o.scale||0.36),i;
+      ctx.clearRect(0,0,W,H);var DIM=o.dim||1;ctx.globalAlpha=DIM;var cx=W/2,cy=H/2,R=Math.min(W,H)*(o.scale||0.36),i;if(o.anchor){cx=AX;cy=AY;R=AR*(o.scale||0.36);ctx.save();ctx.beginPath();ctx.rect(0,CT,W,H-CT);ctx.clip();}
       for(i=0;i<N;i++)proj[i]=project(pts[i],R,cx,cy);
       ctx.lineWidth=1;
       for(i=0;i<dust.length;i++){var a=project(dust[i],R,cx,cy),b=project(dust[(i+1)%dust.length],R,cx,cy);ctx.fillStyle='rgba('+P.dust+','+(0.1+0.22*(a[3]-0.7))+')';ctx.beginPath();ctx.arc(a[0],a[1],1.2*a[3],0,7);ctx.fill();var dq=dep((a[3]+b[3])/2);ctx.strokeStyle='rgba('+P.edge+','+(0.015+0.09*dq*dq)+')';ctx.lineWidth=0.4+0.8*dq*dq;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}ctx.lineWidth=1;
@@ -59,6 +61,7 @@
           ctx.globalAlpha=DIM;
         }
       });
+      if(o.anchor){ctx.globalAlpha=1;ctx.globalCompositeOperation='destination-in';var fr=ctx.createRadialGradient(cx,cy,R*0.55,cx,cy,R*(o.fade||1.7));fr.addColorStop(0,'rgba(0,0,0,1)');fr.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=fr;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';ctx.restore();}
     }
     function frame(now){var dt=Math.min(50,now-last);last=now;
       if(visible&&W>0){if(!reduce)rot+=dt*(o.speed||0.00011)+vel*dt;vel*=Math.pow(0.955,dt/16);
@@ -82,7 +85,7 @@ window.KWEB_MODULES=[{l:'Break of Structure',k:'Strategy'},{l:'APA',k:'Strategy'
 document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('canvas[data-kweb]').forEach(function(c){
     var m=c.getAttribute('data-kweb');
-    if(m==='hero')KWeb(c,{nodes:window.KWEB_MODULES,theme:'light',labels:false,cycle:0,dim:.5,scale:.34,stretch:1.3,dust:160,dustSpread:.6,speed:.00007,drag:c.closest('.hero')||c});
+    if(m==='hero'){var hr=c.closest('.hero'),stack=matchMedia('(max-width:999px)');KWeb(c,{nodes:window.KWEB_MODULES,theme:'light',labels:false,cycle:0,dim:.5,scale:.62,stretch:1.25,dust:160,dustSpread:.6,speed:.00007,fade:1.75,anchor:hr&&hr.querySelector('.h-gem')||c,clipTop:hr&&hr.querySelector('.hero-ticker'),drag:hr||c});}
     else if(m==='footer')KWeb(c,{nodes:window.KWEB_MODULES,theme:'dark',labels:false,cycle:0,dust:40,scale:.42,speed:.00008});
   });
 });
