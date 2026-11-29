@@ -335,6 +335,7 @@ section{position:relative;padding:116px 0}
 .p-badge.contact{background:var(--blu);color:#fff}
 .p-price{font-family:var(--disp);font-size:2rem;font-weight:800;color:var(--t1);line-height:1;margin-bottom:4px}
 .p-fee{font-size:12px;color:var(--t3);margin-bottom:6px}
+.p-tname{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blu);margin-bottom:6px}
 .p-target{font-family:var(--mono);font-size:12.5px;font-weight:500;color:#177a49;margin-bottom:18px}
 .p-features{list-style:none;margin-bottom:22px}
 .p-features li{font-size:13px;color:var(--t2);padding:4px 0;display:flex;align-items:center;gap:8px}
@@ -583,7 +584,7 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
   .wrap{padding:0 18px}
   .sec-sub{font-size:15px}
   #stop{bottom:18px;right:18px;width:42px;height:42px}
-  .findit,.stepgrid,.stat-row,.pairs-grid,.perf-detail-grid,.ind-grid,.cards-row{grid-template-columns:1fr}
+  .findit,.stepgrid,.pairs-grid,.perf-detail-grid,.ind-grid,.cards-row{grid-template-columns:1fr}
 }
 /* narrowest phones: stack the lockup onto two lines rather than clipping it */
 @media(max-width:400px){
@@ -594,6 +595,81 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
 /* drawdown shown alongside any published win-rate figure */
 .dd-note{font-size:12px;line-height:1.65;color:var(--t3);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .dd-note a{color:var(--blu);font-weight:600}
+
+/* preview additions */
+.cards-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.cards-row>.p-card{flex:1 1 280px;max-width:360px}
+@media(max-width:640px){.cards-row>.p-card{max-width:none}.tiers-intro .sec-sub{text-align:left}}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r2);background:var(--panel);margin-top:36px}
+.cmp{width:100%;min-width:860px;border-collapse:collapse;font-size:13px}
+.cmp th,.cmp td{padding:13px 14px;text-align:center;border-bottom:1px solid var(--line);color:var(--t2);vertical-align:middle}
+.cmp thead th{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--t1);font-weight:700;padding-top:18px}
+.cmp thead th small{display:block;font-family:inherit;font-size:10.5px;letter-spacing:.04em;color:var(--t3);font-weight:600;margin-top:4px;text-transform:none}
+.cmp tbody th{text-align:left;font-weight:600;color:var(--t1);position:sticky;left:0;background:var(--panel);min-width:190px;z-index:1}
+.cmp thead th:first-child{position:sticky;left:0;background:var(--panel);z-index:1}
+.cmp .pop{background:rgba(20,50,160,.05)}
+.cmp .yes{color:var(--blu);font-weight:700}
+.cmp .no{color:var(--t4)}
+.cmp .gold{color:#a8862c;font-weight:600}
+.cmp tr.grp th{background:var(--bg2);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);padding:9px 14px}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:none}
+.cmp-tag{display:inline-block;margin-top:6px;font-size:9.5px;letter-spacing:.06em;background:var(--blu);color:#fff;border-radius:4px;padding:2px 6px}
+/* engine web: frameless, sits on the page */
+.ew{position:relative;margin:6px auto 46px}
+.ew-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:0 4px 10px}
+.ew-read{font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--t3);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ew-read #ewTierName{color:var(--t1);font-weight:700}
+.ew-sep{color:var(--t4)}
+.ew-live{width:8px;height:8px;border-radius:50%;background:var(--blu2);animation:ewPulse 2s infinite}
+@keyframes ewPulse{0%{box-shadow:0 0 0 0 rgba(30,64,200,.45)}70%{box-shadow:0 0 0 9px rgba(30,64,200,0)}100%{box-shadow:0 0 0 0 rgba(30,64,200,0)}}
+.ew-chips{display:flex;gap:2px;flex-wrap:wrap}
+.ew-chip{font-family:inherit;font-size:12.5px;font-weight:600;line-height:1;padding:9px 11px;border:0;background:none;color:var(--t3);cursor:pointer;border-radius:8px;position:relative;min-height:34px;transition:color .2s}
+.ew-chip::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;border-radius:2px;background:var(--blu2);transform:scaleX(0);transition:transform .3s}
+.ew-chip:hover{color:var(--t1)}
+.ew-chip[aria-selected=true]{color:var(--blu)}
+.ew-chip[aria-selected=true]::after{transform:scaleX(1)}
+.ew-chip:focus-visible{outline:2px solid var(--blu2);outline-offset:2px}
+.ew-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;min-height:440px}
+.ew-fig{position:relative;min-height:440px;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent)}
+.ew-fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.ew-side{padding:10px 8px 10px 26px;border-left:2px solid var(--line2)}
+.ew-k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--blu2)}
+.ew-t{font-size:clamp(22px,2.4vw,30px);font-weight:800;line-height:1.1;margin:10px 0 12px;color:var(--t1)}
+.ew-d{font-size:14.5px;line-height:1.65;color:var(--t2);margin:0;min-height:5em}
+.ew-from{margin-top:14px;font-family:var(--mono);font-size:11.5px;color:#a8862c;letter-spacing:.04em}
+.ew-hint{margin-top:18px;font-size:12px;color:var(--t3);line-height:1.5}
+@media(max-width:900px){.ew-body{grid-template-columns:1fr}.ew-fig{min-height:340px}.ew-side{border-left:0;border-top:2px solid var(--line2);padding:18px 4px 0}}
+@media(max-width:520px){.ew-fig{min-height:300px}.ew-top{justify-content:center}.ew-read{justify-content:center;width:100%}}
+/* time-of-day line */
+.p-tod{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--blu);margin:2px 0 10px}
+.p-tod::before{content:"";width:6px;height:6px;border-radius:50%;background:#1E40C8;animation:ewPulse 2s infinite}
+.cmp-pick{display:none}
+@media(max-width:700px){
+.cmp-pick{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:26px;font-size:13px;color:var(--t3)}
+.cmp-pick label{display:flex;align-items:center;gap:8px}
+.cmp-pick{flex-wrap:nowrap}.cmp-pick select{font:inherit;font-size:16px;font-weight:600;color:var(--t1);padding:9px 28px 9px 10px;max-width:150px;border:1px solid var(--line2);border-radius:10px;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231432A0' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center;-webkit-appearance:none;appearance:none;min-height:44px}
+.cmp-wrap{margin-top:14px}
+.cmp{min-width:0}
+.cmp td{width:29%}
+.cmp .cx{display:none}
+.cmp tbody th{min-width:0;width:42%;font-size:12.5px;position:static}
+.cmp thead th:first-child{position:static;width:42%}
+.cmp th,.cmp td{padding:11px 9px}
+}
+
+.sig-line{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1200px,88%);height:1px;background:linear-gradient(90deg,transparent,var(--line2) 15%,var(--line2) 85%,transparent);pointer-events:none;z-index:1}
+.sig-line i{position:absolute;top:-1.5px;left:0;width:60px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--blu2),transparent);animation:sigRun 7s linear infinite;opacity:.8}
+@keyframes sigRun{from{left:0}to{left:calc(100% - 60px)}}
+@media(prefers-reduced-motion:reduce){.sig-line i{display:none}}
+
+.cap{display:flex;flex-direction:column;gap:7px;margin:4px 0 14px;padding:11px 12px;border-radius:10px;background:var(--bg2,rgba(20,50,160,.04));border:1px solid var(--line)}
+.cap-r{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:10px;font-size:11.5px}
+.cap-l{font-family:var(--mono);color:var(--t3);letter-spacing:.03em}
+.cap-v{font-weight:700;color:var(--t1);white-space:nowrap;min-width:3.2em;text-align:right}
+.cap-t{height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.cap-t i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--blu),var(--cyan));transition:width 1.1s cubic-bezier(.32,.72,0,1)}
+.cap.on .cap-t i{width:var(--w)}
+@media(prefers-reduced-motion:reduce){.cap-t i{transition:none}}
 </style>
 </head>
 <body>
@@ -655,12 +731,35 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
     <div class="crumb"><a href="index.html">Home</a><span>/</span>Packages</div>
     <span class="kicker">Bot Packages</span>
     <h1 class="sec-title">Choose Your<br><span class="g">System.</span></h1>
-    <p class="lede">Select one or multiple packages. Each bot runs with the Integrated VPN component; Setup &amp; Lifetime Support is optional. Checkout in one order.</p>
+    <p class="lede">Select one or multiple packages. Each bot runs with the Integrated VPN component, and you can pay in two stages: secure your build with the base package, then complete the Integrated VPN before delivery. Setup &amp; Lifetime Support is optional.</p>
   </div>
 </header>
 <main id="main">
 <section id="pricing" style="padding-top:20px">
   <div class="wrap">
+    <div class="center rv tiers-intro" style="max-width:780px;margin:0 auto 34px">
+      <span class="kicker">How the Tiers Differ</span>
+      <h2 class="sec-title" style="font-size:clamp(24px,3.2vw,36px)">One Engine.<br><span class="g">Different Levels of Command.</span></h2>
+      <p class="sec-sub">Kognar Engine draws on a library of 11+ strategies, and every tier runs the same core engine. What changes is how much of it you command. Entry tiers run on expert presets: a fixed set of strategies and settings, tuned in advance and delivered ready to run. Each step up unlocks more strategies and opens more of the engine&rsquo;s behaviour to configuration, so it can read the market and select the right strategy for the moment with greater precision. At Elite Ultimate, every strategy and every setting is open, including strategies released in future.</p>
+      <p style="margin-top:12px;font-size:12px;line-height:1.6;color:var(--t3)">Configuration shapes how the engine behaves, not how the market moves. Results depend on market conditions, broker and capital, and are never guaranteed. <a href="legal.html#disclaimer" style="color:var(--blu);text-decoration:underline">Risk disclosure</a>.</p>
+    </div>
+    <div class="ew rv" id="engine-web" style="margin:0 auto 40px">
+      <div class="ew-top">
+        <div class="ew-read" id="ewRead"><span class="ew-live"></span><span id="ewTierName">Standard</span><span class="ew-sep">/</span><span id="ewStrat">5 strategies</span><span class="ew-sep">/</span><span id="ewSet">2 configurable settings</span><span class="ew-sep">/</span><span id="ewMods">10 modules</span></div>
+        <div class="ew-chips" role="tablist" aria-label="Show the engine at each tier" id="ewChips"></div>
+      </div>
+      <div class="ew-body">
+        <div class="ew-fig"><canvas id="ewCanvas" aria-label="Interactive map of the Kognar Engine: strategies and modules unlocked at each tier"></canvas></div>
+        <aside class="ew-side" aria-live="polite">
+          <div class="ew-k" id="ewKind">Strategy</div>
+          <div class="ew-t" id="ewTitle">Break of Structure</div>
+          <p class="ew-d" id="ewDesc"></p>
+          <div class="ew-from" id="ewFrom"></div>
+          <div class="ew-hint">Hover or tap a node to inspect it. Choose a tier above to see what it unlocks.</div>
+        </aside>
+      </div>
+    </div>
+    
     <div class="center rv d1"><div class="tab-bar" role="tablist" aria-label="Package platform">
       <button class="tab-btn active" type="button" role="tab" id="tabbtn-mt5" aria-controls="tab-mt5" aria-selected="true" onclick="switchTab('mt5',this)">MT5 / MT4</button>
       <button class="tab-btn" type="button" role="tab" id="tabbtn-tv" aria-controls="tab-tv" aria-selected="false" onclick="switchTab('tv',this)">TradingView</button>
@@ -668,23 +767,13 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
     </div></div>
 
     <div class="tab-panel active" id="tab-mt5" role="tabpanel" aria-labelledby="tabbtn-mt5">
-      <p class="p-note" style="margin-inline:auto">MT5/MT4 bots run directly on your MetaTrader terminal for full automation with broker-level execution. Weekly targets are based on the bot's past performance.</p>
-      <div class="tier-hdr"><h2 class="tier-tag">Bronze Tier Assist</h2><div class="tier-line"></div></div>
+      <p class="p-note" style="margin-inline:auto">MT5/MT4 bots run directly on your MetaTrader terminal for full automation with broker-level execution.</p>
+      <div class="tier-hdr"><h2 class="tier-tag">Bronze Assist</h2><div class="tier-line"></div></div>
       <div class="cards-row">
         <div class="card p-card">
-          <div class="p-price">$330</div><div class="p-fee">Incl. 10% fee &middot; Base: $300</div><div class="p-target">&#8593; EST Weekly Target: $255</div>
-          <ul class="p-features"><li>Forex, Crypto &amp; Futures</li><li>Automated entry &amp; exit</li><li>Risk management built-in</li><li>MT5 &amp; MT4 compatible</li></ul>
-          <a href="https://whop.com/checkout/plan_cQSKskKy0jTV3" target="_blank" rel="noopener" class="p-btn p-btn-sel" aria-label="Buy the $330 Bronze Tier Assist bot package on MT5 / MT4">Buy Now &#8594;</a>
-          <div class="card-addons">
-            <a href="https://whop.com/checkout/plan_LGizHu89IZb3p" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add the Integrated VPN component to the $330 package"><span class="addon-plus">+</span><span class="addon-lbl">Integrated VPN</span><span class="addon-price-tag">$150 &#8594;</span></a>
-            <div class="addons-hdr">Optional Add-Ons <span class="addons-tap">Tap to buy</span></div>
-            <a href="https://whop.com/checkout/plan_DTQbAMwrtDKeG" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Setup and Lifetime Support to the $330 package"><span class="addon-plus">+</span><span class="addon-lbl">Setup &amp; Lifetime Support</span><span class="addon-price-tag">$100 &#8594;</span></a>
-          </div>
-        </div>
-        <div class="card p-card">
-          <div class="p-price">$550</div><div class="p-fee">Incl. 10% fee &middot; Base: $500</div><div class="p-target">&#8593; EST Weekly Target: $425</div>
-          <ul class="p-features"><li>Forex, Crypto &amp; Futures</li><li>Automated entry &amp; exit</li><li>Risk management built-in</li><li>MT5 &amp; MT4 compatible</li></ul>
-          <a href="https://whop.com/checkout/plan_O2JixTOXv9uZp" target="_blank" rel="noopener" class="p-btn p-btn-sel" aria-label="Buy the $550 Bronze Tier Assist bot package on MT5 / MT4">Buy Now &#8594;</a>
+          <div class="p-tname">Bronze Assist</div><div class="p-price">$550</div><div class="p-fee">Incl. 10% fee &middot; Base: $500</div><div class="cap"><div class="cap-r"><span class="cap-l">Strategies</span><span class="cap-t"><i style="--w:8.3%"></i></span><span class="cap-v">1</span></div><div class="cap-r"><span class="cap-l">Settings</span><span class="cap-t"><i style="--w:2.9%"></i></span><span class="cap-v">Fixed preset</span></div></div>
+          <ul class="p-features"><li>Forex, Crypto &amp; Futures (core pairs)</li><li>Automated entry + exit</li><li>1 strategy, fixed configuration: runs exactly as delivered</li><li>Basic risk management built in</li><li>MT5 + MT4 compatible (no dashboard)</li></ul>
+          <a href="https://whop.com/checkout/plan_O2JixTOXv9uZp" target="_blank" rel="noopener" class="p-btn p-btn-sel" aria-label="Buy the $550 Bronze Assist bot package on MT5 / MT4">Buy Now &#8594;</a>
           <div class="card-addons">
             <a href="https://whop.com/checkout/plan_HKLEmoGS65ohT" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add the Integrated VPN component to the $550 package"><span class="addon-plus">+</span><span class="addon-lbl">Integrated VPN</span><span class="addon-price-tag">$200 &#8594;</span></a>
             <div class="addons-hdr">Optional Add-Ons <span class="addons-tap">Tap to buy</span></div>
@@ -696,8 +785,8 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
       <div class="cards-row">
         <div class="card p-card">
           <div class="p-badge">Most Popular</div>
-          <div class="p-price">$1,100</div><div class="p-fee">Incl. 10% fee &middot; Base: $1,000</div><div class="p-target">&#8593; EST Weekly Target: $850</div>
-          <ul class="p-features"><li>Forex, Crypto &amp; Futures</li><li class="gold">Gold (XAUUSD) Bot included</li><li>Multi-strategy engine</li><li>Advanced risk logic</li><li>MT5 &amp; MT4 compatible</li></ul>
+          <div class="p-tname">Standard</div><div class="p-price">$1,100</div><div class="p-fee">Incl. 10% fee &middot; Base: $1,000</div><div class="p-tod">Start your build today</div><div class="cap"><div class="cap-r"><span class="cap-l">Strategies</span><span class="cap-t"><i style="--w:41.7%"></i></span><span class="cap-v">5</span></div><div class="cap-r"><span class="cap-l">Settings</span><span class="cap-t"><i style="--w:16.7%"></i></span><span class="cap-v">2</span></div></div>
+          <ul class="p-features"><li>MT5 + MT4 Expert Advisor files</li><li>Break of Structure, APA + Order Block engines + 2 further strategies</li><li class="gold">Gold (XAUUSD) Bot included</li><li>ATR-adaptive sizing that responds to live volatility</li><li>Advanced capital protection: daily loss halt + equity guard</li><li>2 configurable settings, everything else expertly preset</li></ul>
           <a href="https://whop.com/checkout/plan_yF4Nc9RLqZMhU" target="_blank" rel="noopener" class="p-btn p-btn-sel" aria-label="Buy the $1,100 Standard Tier bot package on MT5 / MT4">Buy Now &#8594;</a>
           <div class="card-addons">
             <a href="https://whop.com/checkout/plan_WinMxyztRnzNw" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add the Integrated VPN component to the $1,100 package"><span class="addon-plus">+</span><span class="addon-lbl">Integrated VPN</span><span class="addon-price-tag">$300 &#8594;</span></a>
@@ -709,8 +798,8 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
       <div class="tier-hdr"><h2 class="tier-tag">Premium Tier</h2><div class="tier-line"></div></div>
       <div class="cards-row">
         <div class="card p-card">
-          <div class="p-price">$2,200</div><div class="p-fee">Incl. 10% fee &middot; Base: $2,000</div><div class="p-target">&#8593; EST Weekly Target: $1,700</div>
-          <ul class="p-features"><li>Forex, Crypto &amp; Futures</li><li class="gold">Gold (XAUUSD) Bot included</li><li>Multi-strategy engine</li><li>Priority support</li><li>MT5 &amp; MT4 compatible</li></ul>
+          <div class="p-tname">Premium</div><div class="p-price">$2,200</div><div class="p-fee">Incl. 10% fee &middot; Base: $2,000</div><div class="cap"><div class="cap-r"><span class="cap-l">Strategies</span><span class="cap-t"><i style="--w:50.0%"></i></span><span class="cap-v">6</span></div><div class="cap-r"><span class="cap-l">Settings</span><span class="cap-t"><i style="--w:33.3%"></i></span><span class="cap-v">4</span></div></div>
+          <ul class="p-features"><li>Everything in Standard</li><li>6 strategies, trading multiple pairs simultaneously</li><li class="gold">Gold (XAUUSD) Bot included</li><li>Adaptive learning weights that favour the strategies in form</li><li>Session-aware precision filtering</li><li>4 configurable settings</li></ul>
           <a href="https://whop.com/checkout/plan_HAZiWVgZfv14i" target="_blank" rel="noopener" class="p-btn p-btn-sel" aria-label="Buy the $2,200 Premium Tier bot package on MT5 / MT4">Buy Now &#8594;</a>
           <div class="card-addons">
             <a href="https://whop.com/checkout/plan_vkMsb8P9o9wDf" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add the Integrated VPN component to the $2,200 package"><span class="addon-plus">+</span><span class="addon-lbl">Integrated VPN</span><span class="addon-price-tag">$350 &#8594;</span></a>
@@ -720,53 +809,74 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
         </div>
         <div class="card p-card contact-card">
           <div class="p-badge contact">Private Acquisition</div>
-          <div class="p-price">$5,500</div><div class="p-fee">Incl. 10% fee &middot; Base: $5,000</div><div class="p-target">&#8593; EST Weekly Target: $4,250</div>
-          <ul class="p-features"><li>Forex, Crypto &amp; Futures</li><li class="gold">Gold (XAUUSD) Bot included</li><li>Multi-strategy engine</li><li>Priority support</li><li>MT5 &amp; MT4 compatible</li></ul>
-          <button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the $5,500 Premium Tier bot package on MT5 / MT4">Speak with an Advisor &#8594;</button>
+          <div class="p-tname">Premium Pro</div><div class="p-price">$5,500</div><div class="p-fee">Incl. 10% fee &middot; Base: $5,000</div><div class="cap"><div class="cap-r"><span class="cap-l">Strategies</span><span class="cap-t"><i style="--w:75.0%"></i></span><span class="cap-v">9</span></div><div class="cap-r"><span class="cap-l">Settings</span><span class="cap-t"><i style="--w:58.3%"></i></span><span class="cap-v">7</span></div></div>
+          <ul class="p-features"><li>Everything in Premium</li><li class="gold">9 strategies, including the flagship Gold engine</li><li>Fingerprint memory + conviction-based sizing</li><li>Edge-decay detection + nightly audits</li><li>Exit calibration + self-diagnosis</li><li>7 configurable settings</li></ul>
+          <button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the $5,500 Premium Pro bot package on MT5 / MT4">Speak with an Advisor &#8594;</button>
+          <div class="card-addons"><a href="#pending-link" data-slot="MT5/MT4 Premium Pro $5,500 – Integrated VPN" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Integrated VPN (MT5/MT4 Premium Pro $5,500 – Integrated VPN)"><span class="addon-plus">+</span><span class="addon-lbl">Integrated VPN</span><span class="addon-price-tag">$400 &#8594;</span></a><div class="addons-hdr">Optional Add-Ons <span class="addons-tap">Tap to buy</span></div><a href="#pending-link" data-slot="MT5/MT4 Premium Pro $5,500 – Setup &amp; Lifetime Support" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Setup &amp; Lifetime Support (MT5/MT4 Premium Pro $5,500 – Setup &amp; Lifetime Support)"><span class="addon-plus">+</span><span class="addon-lbl">Setup &amp; Lifetime Support</span><span class="addon-price-tag">$100 &#8594;</span></a></div>
         </div>
       </div>
       <div class="tier-hdr"><h2 class="tier-tag">Elite Tier</h2><div class="tier-line"></div></div>
       <div class="cards-row">
-        <div class="card p-card contact-card"><div class="p-badge contact">Private Acquisition</div><div class="p-price">$11,000</div><div class="p-fee">Incl. 10% fee &middot; Base: $10,000</div><div class="p-target">&#8593; EST Weekly Target: $8,500</div><ul class="p-features"><li>Forex, Crypto &amp; Futures</li><li class="gold">Gold (XAUUSD) Bot included</li><li>Full strategy suite</li><li>Dedicated support channel</li><li>Custom configuration</li></ul><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the $11,000 Elite Tier bot package on MT5 / MT4">Speak with an Advisor &#8594;</button></div>
-        <div class="card p-card contact-card"><div class="p-badge contact">Private Acquisition</div><div class="p-price">$22,000</div><div class="p-fee">Incl. 10% fee &middot; Base: $20,000</div><div class="p-target">&#8593; EST Weekly Target: $17,000</div><ul class="p-features"><li>Forex, Crypto &amp; Futures</li><li class="gold">Gold (XAUUSD) Bot included</li><li>Full strategy suite</li><li>VIP dedicated support</li><li>Custom configuration</li></ul><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the $22,000 Elite Tier bot package on MT5 / MT4">Speak with an Advisor &#8594;</button></div>
+        <div class="card p-card contact-card"><div class="p-badge contact">Private Acquisition</div><div class="p-tname">Elite</div><div class="p-price">$11,000</div><div class="p-fee">Incl. 10% fee &middot; Base: $10,000</div><div class="cap"><div class="cap-r"><span class="cap-l">Strategies</span><span class="cap-t"><i style="--w:91.7%"></i></span><span class="cap-v">11</span></div><div class="cap-r"><span class="cap-l">Settings</span><span class="cap-t"><i style="--w:83.3%"></i></span><span class="cap-v">10</span></div></div><ul class="p-features"><li>Everything in Premium Pro, elevated</li><li class="gold">11 strategies, including the flagship Gold engine</li><li>Fingerprint memory + conviction-based sizing</li><li>Edge-decay detection + nightly audits</li><li>Exit calibration + self-diagnosis</li><li>10 configurable settings</li></ul><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the $11,000 Elite Tier bot package on MT5 / MT4">Speak with an Advisor &#8594;</button>
+          <div class="card-addons"><a href="#pending-link" data-slot="MT5/MT4 Elite $11,000 – Integrated VPN" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Integrated VPN (MT5/MT4 Elite $11,000 – Integrated VPN)"><span class="addon-plus">+</span><span class="addon-lbl">Integrated VPN</span><span class="addon-price-tag">$450 &#8594;</span></a><div class="addons-hdr">Optional Add-Ons <span class="addons-tap">Tap to buy</span></div><a href="#pending-link" data-slot="MT5/MT4 Elite $11,000 – Setup &amp; Lifetime Support" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Setup &amp; Lifetime Support (MT5/MT4 Elite $11,000 – Setup &amp; Lifetime Support)"><span class="addon-plus">+</span><span class="addon-lbl">Setup &amp; Lifetime Support</span><span class="addon-price-tag">$100 &#8594;</span></a></div></div>
+        <div class="card p-card contact-card"><div class="p-badge contact">Private Acquisition</div><div class="p-tname">Elite Ultimate</div><div class="p-price">$22,000</div><div class="p-fee">Incl. 10% fee &middot; Base: $20,000</div><div class="cap"><div class="cap-r"><span class="cap-l">Strategies</span><span class="cap-t"><i style="--w:100.0%"></i></span><span class="cap-v">Full 11+</span></div><div class="cap-r"><span class="cap-l">Settings</span><span class="cap-t"><i style="--w:100.0%"></i></span><span class="cap-v">All</span></div></div><ul class="p-features"><li>The complete 11+ strategy library</li><li>Every future strategy, delivered as it&rsquo;s released</li><li class="gold">Flagship Gold engine + full adaptive intelligence suite</li><li>Exit calibration + self-diagnosis + nightly audits</li><li>Every setting configurable: full, unrestricted control</li><li>The engine at its full capability</li></ul><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the $22,000 Elite Ultimate bot package on MT5 / MT4">Speak with an Advisor &#8594;</button>
+          <div class="card-addons"><a href="#pending-link" data-slot="MT5/MT4 Elite Ultimate $22,000 – Integrated VPN" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Integrated VPN (MT5/MT4 Elite Ultimate $22,000 – Integrated VPN)"><span class="addon-plus">+</span><span class="addon-lbl">Integrated VPN</span><span class="addon-price-tag">$500 &#8594;</span></a><div class="addons-hdr">Optional Add-Ons <span class="addons-tap">Tap to buy</span></div><a href="#pending-link" data-slot="MT5/MT4 Elite Ultimate $22,000 – Setup &amp; Lifetime Support" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Setup &amp; Lifetime Support (MT5/MT4 Elite Ultimate $22,000 – Setup &amp; Lifetime Support)"><span class="addon-plus">+</span><span class="addon-lbl">Setup &amp; Lifetime Support</span><span class="addon-price-tag">$100 &#8594;</span></a></div></div>
       </div>
     </div>
 
     <div class="tab-panel" id="tab-tv" role="tabpanel" aria-labelledby="tabbtn-tv" hidden>
-      <p class="p-note" style="margin-inline:auto">TradingView bots run natively in your browser. Prices are $100 more than MT5 to reflect added platform flexibility. Weekly targets are based on the bot's past performance.</p>
-      <div class="tier-hdr"><h2 class="tier-tag">Bronze Tier Assist</h2><div class="tier-line"></div></div>
+      <p class="p-note" style="margin-inline:auto">TradingView bots run natively in your browser. Prices are $100 more than MT5 to reflect added platform flexibility.</p>
+      <div class="tier-hdr"><h2 class="tier-tag">Bronze Assist</h2><div class="tier-line"></div></div>
       <div class="cards-row">
-        <div class="card p-card contact-card"><div class="p-badge contact">Speak with Advisor</div><div class="p-price">$440</div><div class="p-fee">Incl. 10% fee &middot; Base: $400 &middot; TradingView</div><div class="p-target">&#8593; EST Weekly Target: $340</div><ul class="p-features"><li>Forex, Crypto &amp; Futures</li><li>TradingView / Web</li><li>Automated entry &amp; exit</li><li>Risk management built-in</li></ul><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the $440 Bronze Tier Assist bot package on TradingView">Speak with an Advisor &#8594;</button></div>
-        <div class="card p-card contact-card"><div class="p-badge contact">Speak with Advisor</div><div class="p-price">$660</div><div class="p-fee">Incl. 10% fee &middot; Base: $600 &middot; TradingView</div><div class="p-target">&#8593; EST Weekly Target: $510</div><ul class="p-features"><li>Forex, Crypto &amp; Futures</li><li>TradingView / Web</li><li>Automated entry &amp; exit</li><li>Risk management built-in</li></ul><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the $660 Bronze Tier Assist bot package on TradingView">Speak with an Advisor &#8594;</button></div>
+        <div class="card p-card"><div class="p-tname">Bronze Assist</div><div class="p-price">$660</div><div class="p-fee">Incl. 10% fee &middot; Base: $600 &middot; TradingView</div><div class="cap"><div class="cap-r"><span class="cap-l">Strategies</span><span class="cap-t"><i style="--w:8.3%"></i></span><span class="cap-v">1</span></div><div class="cap-r"><span class="cap-l">Settings</span><span class="cap-t"><i style="--w:2.9%"></i></span><span class="cap-v">Fixed preset</span></div></div><ul class="p-features"><li>Forex, Crypto &amp; Futures (core pairs)</li><li>TradingView / Web</li><li>Automated entry + exit</li><li>1 strategy, fixed configuration: runs exactly as delivered</li><li>Basic risk management built in</li></ul><a href="#pending-link" data-slot="TradingView Bronze Assist $660" target="_blank" rel="noopener" class="p-btn p-btn-sel" aria-label="Buy the $660 Bronze Assist bot package on TradingView">Buy Now &#8594;</a><div class="card-addons"><a href="#pending-link" data-slot="TradingView Bronze Assist $660 – Integrated VPN" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Integrated VPN (TradingView Bronze Assist $660 – Integrated VPN)"><span class="addon-plus">+</span><span class="addon-lbl">Integrated VPN</span><span class="addon-price-tag">$240 &#8594;</span></a><div class="addons-hdr">Optional Add-Ons <span class="addons-tap">Tap to buy</span></div><a href="#pending-link" data-slot="TradingView Bronze Assist $660 – Setup &amp; Lifetime Support" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Setup &amp; Lifetime Support (TradingView Bronze Assist $660 – Setup &amp; Lifetime Support)"><span class="addon-plus">+</span><span class="addon-lbl">Setup &amp; Lifetime Support</span><span class="addon-price-tag">$100 &#8594;</span></a></div></div>
       </div>
       <div class="tier-hdr"><h2 class="tier-tag">Standard Tier</h2><div class="tier-line"></div></div>
       <div class="cards-row">
-        <div class="card p-card contact-card"><div class="p-badge contact">Speak with Advisor</div><div class="p-price">$1,210</div><div class="p-fee">Incl. 10% fee &middot; Base: $1,100 &middot; TradingView</div><div class="p-target">&#8593; EST Weekly Target: $935</div><ul class="p-features"><li>Forex, Crypto &amp; Futures</li><li class="gold">Gold (XAUUSD) Bot included</li><li>TradingView / Web</li><li>Multi-strategy engine</li></ul><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the $1,210 Standard Tier bot package on TradingView">Speak with an Advisor &#8594;</button></div>
+        <div class="card p-card"><div class="p-badge">Most Popular</div><div class="p-tname">Standard</div><div class="p-price">$1,210</div><div class="p-fee">Incl. 10% fee &middot; Base: $1,100 &middot; TradingView</div><div class="p-tod">Start your build today</div><div class="cap"><div class="cap-r"><span class="cap-l">Strategies</span><span class="cap-t"><i style="--w:41.7%"></i></span><span class="cap-v">5</span></div><div class="cap-r"><span class="cap-l">Settings</span><span class="cap-t"><i style="--w:16.7%"></i></span><span class="cap-v">2</span></div></div><ul class="p-features"><li>Pine Script v5 strategy + Python webhook bridge</li><li>Break of Structure, APA + Order Block engines + 2 further strategies</li><li class="gold">Gold (XAUUSD) Bot included</li><li>Multi-broker order routing</li><li>Session filters + automated position management</li><li>2 configurable strategy inputs, everything else expertly preset</li></ul><a href="#pending-link" data-slot="TradingView Standard $1,210" target="_blank" rel="noopener" class="p-btn p-btn-sel" aria-label="Buy the $1,210 Standard bot package on TradingView">Buy Now &#8594;</a><div class="card-addons"><a href="#pending-link" data-slot="TradingView Standard $1,210 – Integrated VPN" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Integrated VPN (TradingView Standard $1,210 – Integrated VPN)"><span class="addon-plus">+</span><span class="addon-lbl">Integrated VPN</span><span class="addon-price-tag">$330 &#8594;</span></a><div class="addons-hdr">Optional Add-Ons <span class="addons-tap">Tap to buy</span></div><a href="#pending-link" data-slot="TradingView Standard $1,210 – Setup &amp; Lifetime Support" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Setup &amp; Lifetime Support (TradingView Standard $1,210 – Setup &amp; Lifetime Support)"><span class="addon-plus">+</span><span class="addon-lbl">Setup &amp; Lifetime Support</span><span class="addon-price-tag">$100 &#8594;</span></a></div></div>
       </div>
       <div class="tier-hdr"><h2 class="tier-tag">Premium Tier</h2><div class="tier-line"></div></div>
       <div class="cards-row">
-        <div class="card p-card contact-card"><div class="p-badge contact">Speak with Advisor</div><div class="p-price">$2,310</div><div class="p-fee">Incl. 10% fee &middot; Base: $2,100 &middot; TradingView</div><div class="p-target">&#8593; EST Weekly Target: $1,785</div><ul class="p-features"><li>Forex, Crypto &amp; Futures</li><li class="gold">Gold (XAUUSD) Bot included</li><li>TradingView / Web</li><li>Priority support</li></ul><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the $2,310 Premium Tier bot package on TradingView">Speak with an Advisor &#8594;</button></div>
-        <div class="card p-card contact-card"><div class="p-badge contact">Speak with Advisor</div><div class="p-price">$5,610</div><div class="p-fee">Incl. 10% fee &middot; Base: $5,100 &middot; TradingView</div><div class="p-target">&#8593; EST Weekly Target: $4,335</div><ul class="p-features"><li>Forex, Crypto &amp; Futures</li><li class="gold">Gold (XAUUSD) Bot included</li><li>TradingView / Web</li><li>Priority support</li></ul><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the $5,610 Premium Tier bot package on TradingView">Speak with an Advisor &#8594;</button></div>
+        <div class="card p-card"><div class="p-tname">Premium</div><div class="p-price">$2,310</div><div class="p-fee">Incl. 10% fee &middot; Base: $2,100 &middot; TradingView</div><div class="cap"><div class="cap-r"><span class="cap-l">Strategies</span><span class="cap-t"><i style="--w:50.0%"></i></span><span class="cap-v">6</span></div><div class="cap-r"><span class="cap-l">Settings</span><span class="cap-t"><i style="--w:33.3%"></i></span><span class="cap-v">4</span></div></div><ul class="p-features"><li>Everything in Standard</li><li>6 strategies, trading multiple pairs simultaneously</li><li>Adaptive learning weights that favour the strategies in form</li><li>Session-aware precision filtering</li><li>4 configurable strategy inputs</li></ul><a href="#pending-link" data-slot="TradingView Premium $2,310" target="_blank" rel="noopener" class="p-btn p-btn-sel" aria-label="Buy the $2,310 Premium bot package on TradingView">Buy Now &#8594;</a><div class="card-addons"><a href="#pending-link" data-slot="TradingView Premium $2,310 – Integrated VPN" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Integrated VPN (TradingView Premium $2,310 – Integrated VPN)"><span class="addon-plus">+</span><span class="addon-lbl">Integrated VPN</span><span class="addon-price-tag">$370 &#8594;</span></a><div class="addons-hdr">Optional Add-Ons <span class="addons-tap">Tap to buy</span></div><a href="#pending-link" data-slot="TradingView Premium $2,310 – Setup &amp; Lifetime Support" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Setup &amp; Lifetime Support (TradingView Premium $2,310 – Setup &amp; Lifetime Support)"><span class="addon-plus">+</span><span class="addon-lbl">Setup &amp; Lifetime Support</span><span class="addon-price-tag">$100 &#8594;</span></a></div></div>
+        <div class="card p-card contact-card"><div class="p-badge contact">Private Acquisition</div><div class="p-tname">Premium Pro</div><div class="p-price">$5,610</div><div class="p-fee">Incl. 10% fee &middot; Base: $5,100 &middot; TradingView</div><div class="cap"><div class="cap-r"><span class="cap-l">Strategies</span><span class="cap-t"><i style="--w:75.0%"></i></span><span class="cap-v">9</span></div><div class="cap-r"><span class="cap-l">Settings</span><span class="cap-t"><i style="--w:58.3%"></i></span><span class="cap-v">7</span></div></div><ul class="p-features"><li>Everything in Premium</li><li class="gold">9 strategies, including the flagship Gold engine</li><li>Fingerprint memory + conviction-based sizing</li><li>Edge-decay detection + nightly audits</li><li>Exit calibration + self-diagnosis</li><li>7 configurable settings</li></ul><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the $5,610 Premium Pro bot package on TradingView">Speak with an Advisor &#8594;</button><div class="card-addons"><a href="#pending-link" data-slot="TradingView Premium Pro $5,610 – Integrated VPN" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Integrated VPN (TradingView Premium Pro $5,610 – Integrated VPN)"><span class="addon-plus">+</span><span class="addon-lbl">Integrated VPN</span><span class="addon-price-tag">$410 &#8594;</span></a><div class="addons-hdr">Optional Add-Ons <span class="addons-tap">Tap to buy</span></div><a href="#pending-link" data-slot="TradingView Premium Pro $5,610 – Setup &amp; Lifetime Support" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Setup &amp; Lifetime Support (TradingView Premium Pro $5,610 – Setup &amp; Lifetime Support)"><span class="addon-plus">+</span><span class="addon-lbl">Setup &amp; Lifetime Support</span><span class="addon-price-tag">$100 &#8594;</span></a></div></div>
       </div>
       <div class="tier-hdr"><h2 class="tier-tag">Elite Tier</h2><div class="tier-line"></div></div>
       <div class="cards-row">
-        <div class="card p-card contact-card"><div class="p-badge contact">Private Acquisition</div><div class="p-price">$11,110</div><div class="p-fee">Incl. 10% fee &middot; Base: $10,100</div><div class="p-target">&#8593; EST Weekly Target: $8,585</div><ul class="p-features"><li>Forex, Crypto &amp; Futures</li><li class="gold">Gold (XAUUSD) Bot included</li><li>Full strategy suite</li><li>Custom configuration</li></ul><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the $11,110 Elite Tier bot package on TradingView">Speak with an Advisor &#8594;</button></div>
-        <div class="card p-card contact-card"><div class="p-badge contact">Private Acquisition</div><div class="p-price">$22,110</div><div class="p-fee">Incl. 10% fee &middot; Base: $20,100</div><div class="p-target">&#8593; EST Weekly Target: $17,085</div><ul class="p-features"><li>Forex, Crypto &amp; Futures</li><li class="gold">Gold (XAUUSD) Bot included</li><li>Full strategy suite</li><li>VIP configuration</li></ul><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the $22,110 Elite Tier bot package on TradingView">Speak with an Advisor &#8594;</button></div>
+        <div class="card p-card contact-card"><div class="p-badge contact">Private Acquisition</div><div class="p-tname">Elite</div><div class="p-price">$11,110</div><div class="p-fee">Incl. 10% fee &middot; Base: $10,100</div><div class="cap"><div class="cap-r"><span class="cap-l">Strategies</span><span class="cap-t"><i style="--w:91.7%"></i></span><span class="cap-v">11</span></div><div class="cap-r"><span class="cap-l">Settings</span><span class="cap-t"><i style="--w:83.3%"></i></span><span class="cap-v">10</span></div></div><ul class="p-features"><li>Everything in Premium Pro, elevated</li><li class="gold">11 strategies, including the flagship Gold engine</li><li>Fingerprint memory + conviction-based sizing</li><li>Edge-decay detection + nightly audits</li><li>Exit calibration + self-diagnosis</li><li>10 configurable settings</li></ul><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the $11,110 Elite Tier bot package on TradingView">Speak with an Advisor &#8594;</button><div class="card-addons"><a href="#pending-link" data-slot="TradingView Elite $11,110 – Integrated VPN" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Integrated VPN (TradingView Elite $11,110 – Integrated VPN)"><span class="addon-plus">+</span><span class="addon-lbl">Integrated VPN</span><span class="addon-price-tag">$460 &#8594;</span></a><div class="addons-hdr">Optional Add-Ons <span class="addons-tap">Tap to buy</span></div><a href="#pending-link" data-slot="TradingView Elite $11,110 – Setup &amp; Lifetime Support" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Setup &amp; Lifetime Support (TradingView Elite $11,110 – Setup &amp; Lifetime Support)"><span class="addon-plus">+</span><span class="addon-lbl">Setup &amp; Lifetime Support</span><span class="addon-price-tag">$100 &#8594;</span></a></div></div>
+        <div class="card p-card contact-card"><div class="p-badge contact">Private Acquisition</div><div class="p-tname">Elite Ultimate</div><div class="p-price">$22,110</div><div class="p-fee">Incl. 10% fee &middot; Base: $20,100</div><div class="cap"><div class="cap-r"><span class="cap-l">Strategies</span><span class="cap-t"><i style="--w:100.0%"></i></span><span class="cap-v">Full 11+</span></div><div class="cap-r"><span class="cap-l">Settings</span><span class="cap-t"><i style="--w:100.0%"></i></span><span class="cap-v">All</span></div></div><ul class="p-features"><li>The complete 11+ strategy library</li><li>Every future strategy, delivered as it&rsquo;s released</li><li class="gold">Flagship Gold engine + full adaptive intelligence suite</li><li>Exit calibration + self-diagnosis + nightly audits</li><li>Every setting configurable: full, unrestricted control</li><li>The engine at its full capability</li></ul><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the $22,110 Elite Ultimate bot package on TradingView">Speak with an Advisor &#8594;</button><div class="card-addons"><a href="#pending-link" data-slot="TradingView Elite Ultimate $22,110 – Integrated VPN" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Integrated VPN (TradingView Elite Ultimate $22,110 – Integrated VPN)"><span class="addon-plus">+</span><span class="addon-lbl">Integrated VPN</span><span class="addon-price-tag">$510 &#8594;</span></a><div class="addons-hdr">Optional Add-Ons <span class="addons-tap">Tap to buy</span></div><a href="#pending-link" data-slot="TradingView Elite Ultimate $22,110 – Setup &amp; Lifetime Support" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Setup &amp; Lifetime Support (TradingView Elite Ultimate $22,110 – Setup &amp; Lifetime Support)"><span class="addon-plus">+</span><span class="addon-lbl">Setup &amp; Lifetime Support</span><span class="addon-price-tag">$100 &#8594;</span></a></div></div>
       </div>
     </div>
 
     <div class="tab-panel" id="tab-ind" role="tabpanel" aria-labelledby="tabbtn-ind" hidden>
-      <p class="p-note" style="margin-inline:auto">Professional-grade AI indicators for traders who prefer manual control with intelligent signal assistance. Weekly targets are based on the bot's past performance.</p>
+      <p class="p-note" style="margin-inline:auto">Professional-grade AI indicators for traders who prefer manual control with intelligent signal assistance.</p>
       <div class="ind-grid">
-        <div class="card ind-card contact-card"><div class="p-badge contact" style="position:static;display:inline-block;margin-bottom:.7rem;transform:none">Speak with Advisor</div><div class="ic" style="margin-bottom:12px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div class="ind-name">Sniper Entry</div><div class="ind-tagline">Precision Entry Signals</div><div class="ind-desc">Identifies high-probability entry points with surgical precision. Built for traders who want to enter at exactly the right moment across forex, crypto, and futures.</div><div class="ind-price">$150</div><div class="ind-fee">Includes 10% transaction fee</div><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the Sniper Entry indicator ($150)">Speak with an Advisor &#8594;</button></div>
-        <div class="card ind-card contact-card"><div class="p-badge contact" style="position:static;display:inline-block;margin-bottom:.7rem;transform:none">Speak with Advisor</div><div class="ic" style="margin-bottom:12px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16V10M12 16V6M17 16v-4"/></svg></div><div class="ind-name">Swing / Long-Term</div><div class="ind-tagline">Long-Term Position Signals</div><div class="ind-desc">Catches major market moves early. Signals optimal hold periods. Includes stocks compatibility, built for position traders and long-term holders.</div><div class="ind-price">$190</div><div class="ind-fee">Includes 10% transaction fee</div><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the Swing / Long-Term indicator ($190)">Speak with an Advisor &#8594;</button></div>
-        <div class="card ind-card contact-card"><div class="p-badge contact" style="position:static;display:inline-block;margin-bottom:.7rem;transform:none">Speak with Advisor</div><div class="ic" style="margin-bottom:12px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c2.5 0 2.5 3 5 3s2.5-3 5-3 2.5 3 5 3 2.5-3 5-3"/><path d="M2 16c2.5 0 2.5 3 5 3s2.5-3 5-3 2.5 3 5 3 2.5-3 5-3"/></svg></div><div class="ind-name">Liquidity Hunter</div><div class="ind-tagline">Smart Money Flow Detection</div><div class="ind-desc">Tracks where institutional liquidity is being hunted. Identifies stop hunts, liquidity sweeps, and order block reactions in real-time.</div><div class="ind-price">$660</div><div class="ind-fee">Includes 10% transaction fee</div><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the Liquidity Hunter indicator ($660)">Speak with an Advisor &#8594;</button></div>
-        <div class="card ind-card contact-card"><div class="p-badge contact" style="position:static;display:inline-block;margin-bottom:.7rem;transform:none">Speak with Advisor</div><div class="ic" style="margin-bottom:12px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><div class="ind-name">Scalping</div><div class="ind-tagline">High-Frequency Short-Term Signals</div><div class="ind-desc">Rapid buy/sell signals optimised for short holding periods, capturing small, consistent gains at high frequency across volatile pairs.</div><div class="ind-price">$113</div><div class="ind-fee">Includes 10% transaction fee</div><button class="p-btn p-btn-contact" type="button" onclick="openTelegram()" aria-label="Speak with an advisor about the Scalping indicator ($113)">Speak with an Advisor &#8594;</button></div>
+        <div class="card ind-card"><div class="ic" style="margin-bottom:12px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div class="ind-name">Sniper Entry</div><div class="ind-tagline">Precision Entry Signals</div><div class="ind-desc">Identifies high-probability entry points with surgical precision. Built for traders who want to enter at exactly the right moment across forex, crypto, and futures.</div><div class="ind-price">$150</div><div class="ind-fee">Includes 10% transaction fee</div><a href="#pending-link" data-slot="Indicator Sniper Entry $150" target="_blank" rel="noopener" class="p-btn p-btn-sel" aria-label="Buy the Sniper Entry indicator ($150)">Buy Now &#8594;</a><div class="card-addons"><div class="addons-hdr">Optional Add-Ons <span class="addons-tap">Tap to buy</span></div><a href="#pending-link" data-slot="Indicator Sniper Entry $150 – Setup &amp; Lifetime Support" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Setup &amp; Lifetime Support (Indicator Sniper Entry $150 – Setup &amp; Lifetime Support)"><span class="addon-plus">+</span><span class="addon-lbl">Setup &amp; Lifetime Support</span><span class="addon-price-tag">$100 &#8594;</span></a></div></div>
+        <div class="card ind-card"><div class="ic" style="margin-bottom:12px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16V10M12 16V6M17 16v-4"/></svg></div><div class="ind-name">Swing / Long-Term</div><div class="ind-tagline">Long-Term Position Signals</div><div class="ind-desc">Catches major market moves early. Signals optimal hold periods. Includes stocks compatibility, built for position traders and long-term holders.</div><div class="ind-price">$190</div><div class="ind-fee">Includes 10% transaction fee</div><a href="#pending-link" data-slot="Indicator Swing / Long-Term $190" target="_blank" rel="noopener" class="p-btn p-btn-sel" aria-label="Buy the Swing / Long-Term indicator ($190)">Buy Now &#8594;</a><div class="card-addons"><div class="addons-hdr">Optional Add-Ons <span class="addons-tap">Tap to buy</span></div><a href="#pending-link" data-slot="Indicator Swing / Long-Term $190 – Setup &amp; Lifetime Support" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Setup &amp; Lifetime Support (Indicator Swing / Long-Term $190 – Setup &amp; Lifetime Support)"><span class="addon-plus">+</span><span class="addon-lbl">Setup &amp; Lifetime Support</span><span class="addon-price-tag">$100 &#8594;</span></a></div></div>
+        <div class="card ind-card"><div class="ic" style="margin-bottom:12px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c2.5 0 2.5 3 5 3s2.5-3 5-3 2.5 3 5 3 2.5-3 5-3"/><path d="M2 16c2.5 0 2.5 3 5 3s2.5-3 5-3 2.5 3 5 3 2.5-3 5-3"/></svg></div><div class="ind-name">Liquidity Hunter</div><div class="ind-tagline">Smart Money Flow Detection</div><div class="ind-desc">Tracks where institutional liquidity is being hunted. Identifies stop hunts, liquidity sweeps, and order block reactions in real-time.</div><div class="ind-price">$660</div><div class="ind-fee">Includes 10% transaction fee</div><a href="#pending-link" data-slot="Indicator Liquidity Hunter $660" target="_blank" rel="noopener" class="p-btn p-btn-sel" aria-label="Buy the Liquidity Hunter indicator ($660)">Buy Now &#8594;</a><div class="card-addons"><div class="addons-hdr">Optional Add-Ons <span class="addons-tap">Tap to buy</span></div><a href="#pending-link" data-slot="Indicator Liquidity Hunter $660 – Setup &amp; Lifetime Support" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Setup &amp; Lifetime Support (Indicator Liquidity Hunter $660 – Setup &amp; Lifetime Support)"><span class="addon-plus">+</span><span class="addon-lbl">Setup &amp; Lifetime Support</span><span class="addon-price-tag">$100 &#8594;</span></a></div></div>
+        <div class="card ind-card"><div class="ic" style="margin-bottom:12px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><div class="ind-name">Scalping</div><div class="ind-tagline">High-Frequency Short-Term Signals</div><div class="ind-desc">Rapid buy/sell signals optimised for short holding periods, built to capture short, frequent moves across volatile pairs.</div><div class="ind-price">$113</div><div class="ind-fee">Includes 10% transaction fee</div><a href="#pending-link" data-slot="Indicator Scalping $113" target="_blank" rel="noopener" class="p-btn p-btn-sel" aria-label="Buy the Scalping indicator ($113)">Buy Now &#8594;</a><div class="card-addons"><div class="addons-hdr">Optional Add-Ons <span class="addons-tap">Tap to buy</span></div><a href="#pending-link" data-slot="Indicator Scalping $113 – Setup &amp; Lifetime Support" target="_blank" rel="noopener" class="card-addon-row" aria-label="Add Setup &amp; Lifetime Support (Indicator Scalping $113 – Setup &amp; Lifetime Support)"><span class="addon-plus">+</span><span class="addon-lbl">Setup &amp; Lifetime Support</span><span class="addon-price-tag">$100 &#8594;</span></a></div></div>
       </div>
     </div>
 
   </div>
 </section>
+
+<section id="compare" style="padding-top:20px">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker">Side by Side</span>
+      <h2 class="sec-title" style="font-size:clamp(24px,3.2vw,36px)">Compare the<br><span class="g">Bot Tiers.</span></h2>
+      <p class="sec-sub">Every capability, tier by tier. The Integrated VPN and optional Setup &amp; Lifetime Support are priced per tier on the cards above.</p>
+    </div>
+    <div class="cmp-pick rv d1"><label><select id="cmpA" aria-label="First tier"><option value="1">Bronze Assist</option><option value="2">Standard</option><option value="3">Premium</option><option value="4">Premium Pro</option><option value="5">Elite</option><option value="6">Elite Ultimate</option></select></label><span>vs</span><label><select id="cmpB" aria-label="Second tier"><option value="1">Bronze Assist</option><option value="2">Standard</option><option value="3">Premium</option><option value="4">Premium Pro</option><option value="5">Elite</option><option value="6">Elite Ultimate</option></select></label></div>
+    <div class="cmp-wrap rv d1">
+      <table class="cmp">
+        <thead><tr><th scope="col" style="text-align:left">Tier</th><th scope="col">Bronze Assist</th><th scope="col" class="pop">Standard<br><span class="cmp-tag">MOST POPULAR</span></th><th scope="col">Premium</th><th scope="col">Premium Pro</th><th scope="col">Elite</th><th scope="col">Elite Ultimate</th></tr></thead>
+        <tbody><tr class="grp"><th colspan="7">Pricing</th></tr><tr><th scope="row">MT5 / MT4</th><td>$550</td><td class="pop"><b>$1,100</b></td><td>$2,200</td><td>$5,500</td><td>$11,000</td><td>$22,000</td></tr><tr><th scope="row">TradingView</th><td>$660</td><td class="pop"><b>$1,210</b></td><td>$2,310</td><td>$5,610</td><td>$11,110</td><td>$22,110</td></tr><tr><th scope="row">How to buy</th><td>Buy online</td><td class="pop">Buy online</td><td>Buy online</td><td>Via advisor</td><td>Via advisor</td><td>Via advisor</td></tr><tr class="grp"><th colspan="7">Engine</th></tr><tr><th scope="row">Strategies</th><td>1</td><td class="pop"><b>5</b></td><td>6</td><td>9</td><td>11</td><td><b>Full 11+ library</b></td></tr><tr><th scope="row">Configurable settings</th><td>Fixed preset</td><td class="pop"><b>2</b></td><td>4</td><td>7</td><td>10</td><td><b>Every setting</b></td></tr><tr><th scope="row">Future strategies included</th><td class="no">&mdash;</td><td class="no pop">&mdash;</td><td class="no">&mdash;</td><td class="no">&mdash;</td><td class="no">&mdash;</td><td class="yes">&#10003;</td></tr><tr class="grp"><th colspan="7">Markets</th></tr><tr><th scope="row">Forex, Crypto &amp; Futures</th><td>Core pairs</td><td class="yes pop">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr><tr><th scope="row">Gold (XAUUSD)</th><td class="no">&mdash;</td><td class="gold pop">Gold bot</td><td class="gold">Gold bot</td><td class="gold">Flagship engine</td><td class="gold">Flagship engine</td><td class="gold">Flagship engine</td></tr><tr><th scope="row">Simultaneous multi-pair trading</th><td class="no">&mdash;</td><td class="no pop">&mdash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr><tr class="grp"><th colspan="7">Intelligence &amp; Risk</th></tr><tr><th scope="row">Risk management</th><td>Basic</td><td class="pop">Advanced</td><td>Advanced</td><td>Advanced</td><td>Advanced</td><td>Advanced</td></tr><tr><th scope="row">ATR-adaptive sizing</th><td class="no">&mdash;</td><td class="yes pop">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr><tr><th scope="row">Daily loss halt + equity guard</th><td class="no">&mdash;</td><td class="yes pop">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr><tr><th scope="row">Adaptive learning weights</th><td class="no">&mdash;</td><td class="no pop">&mdash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr><tr><th scope="row">Session-aware precision filtering</th><td class="no">&mdash;</td><td class="no pop">&mdash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr><tr><th scope="row">Fingerprint memory + conviction-based sizing</th><td class="no">&mdash;</td><td class="no pop">&mdash;</td><td class="no">&mdash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr><tr><th scope="row">Edge-decay detection + nightly audits</th><td class="no">&mdash;</td><td class="no pop">&mdash;</td><td class="no">&mdash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr><tr><th scope="row">Exit calibration + self-diagnosis</th><td class="no">&mdash;</td><td class="no pop">&mdash;</td><td class="no">&mdash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr></tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px;font-size:12px;color:var(--t3);text-align:center">Capabilities describe what each tier can do, not the results it will produce. Trading involves substantial risk of loss. <a href="legal.html#disclaimer" style="color:var(--blu);text-decoration:underline">Risk disclosure</a>.</p>
+  </div>
+</section>
+
 
 <div class="checkout-bar" id="checkoutBar" role="region" aria-label="Order summary">
   <div><div class="cb-items" id="cbItems">No items selected</div><div class="cb-total" id="cbTotal">$0</div></div>
@@ -802,16 +912,16 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
 </section>
 </main>
 <footer class="zone-dark" style="background:#04101F">
-  <div class="f-sphere" aria-hidden="true"><canvas class="pv-orb" data-density="380" data-speed=".4" aria-label="Kognar Engine rotating sphere"></canvas></div>
+  <div class="f-sphere" aria-hidden="true"><canvas data-kweb="footer" style="width:100%;height:100%;display:block"></canvas></div>
   <div class="wrap">
     <div class="f-grid">
       <div class="f-brand">
         <div class="f-logo"><img src="kognar-engine-icon.svg" width="34" height="34" loading="lazy" decoding="async" alt="Kognar Engine logo"><span class="f-name">KOGNAR ENGINE BY CORVANTA</span></div>
         <div class="f-motto">Trade Smarter</div>
-        <p class="f-desc">Intelligent automated trading systems built for ambitious individuals serious about long-term wealth creation.</p>
+        <p class="f-desc">Intelligent automated trading systems built for ambitious individuals serious about disciplined, long-term trading.</p>
         <div class="f-social">
           <a href="https://t.me/cateb007" target="_blank" rel="noopener" class="f-soc" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.48 14.697l-2.95-.924c-.64-.203-.655-.64.136-.948l11.57-4.46c.532-.194.998.13.826.883z"/></svg></a>
-          <a href="mailto:corvantasupportteam@gmail.com" class="f-soc" aria-label="Email support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></a>
+          <a href="mailto:corvantasupportteam@gmail.com?subject=Kognar%20Engine%20enquiry" class="f-soc" aria-label="Email support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></a>
         </div>
       </div>
       <div>
@@ -824,19 +934,19 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
       </div>
       <div>
         <p class="f-h">Support</p>
-        <ul class="f-ls"><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#contact">Contact Us</a></li><li><a href="https://t.me/cateb007" target="_blank">Telegram</a></li><li><a href="mailto:corvantasupportteam@gmail.com">Email Support</a></li></ul>
+        <ul class="f-ls"><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#contact">Contact Us</a></li><li><a href="https://t.me/cateb007" target="_blank">Telegram</a></li><li><a href="mailto:corvantasupportteam@gmail.com?subject=Kognar%20Engine%20enquiry">Email Support</a></li></ul>
       </div>
       <div>
         <p class="f-h">Legal</p>
-        <ul class="f-ls"><li><a href="legal.html">Terms of Service</a></li><li><a href="legal.html">Privacy Policy</a></li><li><a href="legal.html">Risk Disclaimer</a></li><li><a href="legal.html">License Agreement</a></li></ul>
+        <ul class="f-ls"><li><a href="legal.html#terms">Terms of Service</a></li><li><a href="legal.html#privacy">Privacy Policy</a></li><li><a href="legal.html#disclaimer">Risk Disclaimer</a></li><li><a href="legal.html#licence">Licence Agreement</a></li><li><a href="legal.html#refund">Refund &amp; Chargeback</a></li></ul>
       </div>
     </div>
     <div class="f-btm">
       <div class="f-brandline">
         <img class="f-wordmark" src="corvanta-wordmark-dark.svg" width="760" height="180" loading="lazy" decoding="async" alt="Corvanta wordmark">
-        <p class="f-copy">&copy; 2025 Corvanta. All rights reserved. Kognar Engine is built and operated by Corvanta.</p>
+        <p class="f-copy">&copy; 2026 Corvanta. All rights reserved. Kognar Engine is built and operated by Corvanta, a software company of Vaneguard Group.</p>
       </div>
-      <p class="f-mini">Risk Disclaimer: Trading in financial markets involves substantial risk of loss and is not suitable for all investors. Automated trading systems do not guarantee profits. Past performance is not indicative of future results. Weekly targets are based on historical data, and actual results may vary. "Below target" weeks indicate the bot did not reach its full weekly target but did not necessarily result in a net loss. Only invest capital you can afford to lose. Corvanta does not provide regulated financial advice.</p>
+      <p class="f-mini">Risk Disclaimer: Trading in financial markets involves substantial risk of loss and is not suitable for all investors. Automated trading systems do not guarantee profits. Past performance is not indicative of future results. Performance figures shown on this site are derived from historical backtesting and simulated market conditions, and live results will vary. "Below target" weeks indicate the bot did not reach its full weekly target but did not necessarily result in a net loss. Only invest capital you can afford to lose. Corvanta does not provide regulated financial advice.</p>
     </div>
   </div>
 </footer>
@@ -1225,6 +1335,96 @@ document.addEventListener('DOMContentLoaded',function(){
   });
 
 });
+</script>
+<script src="kweb.js"></script>
+<script>
+{
+  var TIERS=[
+    {n:'Bronze Assist',s:'1 strategy',c:'Fixed preset'},
+    {n:'Standard',s:'5 strategies',c:'2 configurable settings'},
+    {n:'Premium',s:'6 strategies',c:'4 configurable settings'},
+    {n:'Premium Pro',s:'9 strategies',c:'7 configurable settings'},
+    {n:'Elite',s:'11 strategies',c:'10 configurable settings'},
+    {n:'Elite Ultimate',s:'Full 11+ library',c:'Every setting configurable'}
+  ];
+  var NODES=[
+    {l:'Core Strategy',k:'Strategy',t:0,m:0,d:'A single rules-based strategy that runs exactly as delivered. The entry point for seeing automation at work.'},
+    {l:'Basic Risk Management',k:'Risk',t:0,m:0,d:'Built-in stop-loss and position limits on every trade, preset and fixed.'},
+    {l:'Break of Structure',k:'Strategy',t:1,d:'Identifies when price breaks a significant market structure and trades the confirmed move, by rule.'},
+    {l:'APA',k:'Strategy',t:1,d:'One of the engine’s core named strategies, included from the Standard tier upward.'},
+    {l:'Order Block Engine',k:'Strategy',t:1,d:'Maps zones where larger orders previously entered the market and reacts when price returns to them.'},
+    {l:'+2 Further Strategies',k:'Strategy',t:1,d:'Two additional strategies complete the Standard library of five.'},
+    {l:'Gold (XAUUSD) Bot',k:'Market',t:1,m:2,d:'Dedicated Gold trading, properly capitalised for one of the world’s most actively traded markets.'},
+    {l:'ATR-Adaptive Sizing',k:'Risk',t:1,d:'Position size responds to live volatility, measured by the Average True Range, so exposure adjusts as conditions change.'},
+    {l:'Daily Loss Halt',k:'Risk',t:1,d:'Stops trading for the day once a set loss limit is reached.'},
+    {l:'Equity Guard',k:'Risk',t:1,d:'Protects account equity by restricting new exposure when drawdown limits are approached.'},
+    {l:'Sixth Strategy',k:'Strategy',t:2,d:'Premium adds a sixth strategy to the library the engine can draw on.'},
+    {l:'Multi-Pair Engine',k:'Intelligence',t:2,d:'Trades multiple pairs simultaneously, each under the same rules.'},
+    {l:'Adaptive Learning Weights',k:'Intelligence',t:2,d:'Shifts weight towards whichever strategies are currently performing, and away from those that are not.'},
+    {l:'Session-Aware Filter',k:'Intelligence',t:2,d:'Filters entries by trading session, so each strategy runs in the market hours it suits.'},
+    {l:'Strategies 7–9',k:'Strategy',t:3,d:'Premium Pro expands the library to nine strategies.'},
+    {l:'Flagship Gold Engine',k:'Market',t:3,d:'The flagship engine for Gold, replacing the standard Gold bot from Premium Pro upward.'},
+    {l:'Fingerprint Memory',k:'Intelligence',t:3,d:'Recognises market conditions the engine has seen before and recalls how its strategies behaved in them.'},
+    {l:'Conviction-Based Sizing',k:'Risk',t:3,d:'Scales position size to the strength of each setup, within your risk limits.'},
+    {l:'Edge-Decay Detection',k:'Intelligence',t:3,d:'Watches whether a strategy’s edge is fading, and flags it before it continues unchecked.'},
+    {l:'Nightly Audits',k:'Intelligence',t:3,d:'A scheduled review of the engine’s own activity, run every night.'},
+    {l:'Exit Calibration',k:'Intelligence',t:3,d:'Tunes how and when positions are closed, rather than relying on one fixed exit.'},
+    {l:'Self-Diagnosis',k:'Intelligence',t:3,d:'The engine checks its own components and reports when something needs attention.'},
+    {l:'Strategies 10–11',k:'Strategy',t:4,d:'Elite expands the library to eleven strategies.'},
+    {l:'Full Strategy Library',k:'Strategy',t:5,d:'Every strategy in the 11+ library, with nothing held back.'},
+    {l:'Future Strategies',k:'Strategy',t:5,d:'New strategies are delivered to Elite Ultimate as they are released.'},
+    {l:'Unrestricted Configuration',k:'Control',t:5,d:'Every setting in the engine is open to configuration.'}
+  ];
+  var cv=document.getElementById('ewCanvas');
+  if(cv&&window.KWeb){
+    var tier=1,auto=true,tierT=0,N=NODES.length;
+    function active(i){var n=NODES[i];return n.t<=tier&&(n.m===undefined||tier<=n.m);}
+    var KC={Strategy:'rgb(30,64,200)',Risk:'rgb(40,110,235)',Intelligence:'rgb(14,32,110)',Market:'rgb(168,134,44)',Control:'rgb(84,99,126)'};
+    var tEl=document.getElementById('ewTitle'),dEl=document.getElementById('ewDesc'),kEl=document.getElementById('ewKind'),fEl=document.getElementById('ewFrom'),chips=document.getElementById('ewChips');
+    function show(i){var n=NODES[i];kEl.textContent=n.k;kEl.style.color=KC[n.k];tEl.textContent=n.l;dEl.textContent=n.d;
+      fEl.textContent=active(i)?(n.m!==undefined?(n.m===n.t?TIERS[n.t].n+' only':TIERS[n.t].n+' to '+TIERS[n.m].n):'Included from '+TIERS[n.t].n):(n.t>tier?'Unlocks at '+TIERS[n.t].n:'Superseded at higher tiers');}
+    var web=KWeb(cv,{nodes:NODES,theme:'light',interactive:true,coreLabel:'KOGNAR CORE',isActive:active,onPick:show,
+      onTick:function(dt,free){if(auto&&free){tierT+=dt;if(tierT>11000){tierT=0;setTier((tier+1)%TIERS.length);}}}});
+    chips.innerHTML=TIERS.map(function(t,i){return '<button type="button" class="ew-chip" role="tab" data-t="'+i+'" aria-selected="'+(i===tier)+'">'+t.n+'</button>';}).join('');
+    function setTier(t){tier=t;[].forEach.call(chips.children,function(c,i){c.setAttribute('aria-selected',i===t);});
+      var T=TIERS[t],m=0;for(var i=0;i<N;i++)if(active(i))m++;
+      document.getElementById('ewTierName').textContent=T.n;document.getElementById('ewStrat').textContent=T.s;document.getElementById('ewSet').textContent=T.c;document.getElementById('ewMods').textContent=m+' modules';
+      if(web.hi<0||!active(web.hi)){for(var j=N-1;j>=0;j--)if(NODES[j].t===tier&&active(j)){web.pick(j);break;}}else show(web.hi);}
+    chips.addEventListener('click',function(e){var b=e.target.closest('.ew-chip');if(!b)return;setTier(+b.dataset.t);auto=false;web.hold(20000);});
+    setTier(1);web.pick(2);
+  }
+  var h=new Date().getHours(),part=h<5?'tonight':h<12?'this morning':h<17?'this afternoon':h<21?'this evening':'tonight';
+  document.querySelectorAll('.p-tod').forEach(function(el){el.textContent='Start your build '+part;});
+}
+</script>
+
+<script>
+{
+  var A=document.getElementById('cmpA'),B=document.getElementById('cmpB'),tb=document.querySelector('.cmp');
+  if(A&&B&&tb){A.value='2';B.value='3';
+    var mq=matchMedia('(max-width:700px)');function apply(){var a=+A.value,b=+B.value,m=mq.matches;[].forEach.call(tb.querySelectorAll('tr.grp th'),function(g){g.colSpan=m?3:7;});if(!m){[].forEach.call(tb.querySelectorAll('.cx'),function(c){c.classList.remove('cx');});return;}
+      [].forEach.call(tb.rows,function(r){if(r.cells.length<7)return;[].forEach.call(r.cells,function(c,i){c.classList.toggle('cx',i!==0&&i!==a&&i!==b);});});}
+    A.addEventListener('change',apply);mq.addEventListener&&mq.addEventListener('change',apply);B.addEventListener('change',apply);apply();}
+}
+</script>
+<script>
+{
+  var ss=[].slice.call(document.querySelectorAll('main section'));
+  ss.forEach(function(sec,n){if(n===0)return;var p=sec.previousElementSibling;if(!p||p.tagName!=='SECTION')return;
+    if(sec.classList.contains('zone-dark')||p.classList.contains('zone-dark')||sec.classList.contains('cta-band'))return;
+    var d=document.createElement('div');d.className='sig-line';d.setAttribute('aria-hidden','true');d.innerHTML='<i style="animation-delay:-'+(n*1.7)+'s"></i>';sec.insertBefore(d,sec.firstChild);});
+}
+</script>
+<script>
+{
+  var caps=[].slice.call(document.querySelectorAll('.cap'));
+  if('IntersectionObserver' in window){var capObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');capObs.unobserve(e.target);}});},{threshold:.5});caps.forEach(function(c){capObs.observe(c);});}
+  else caps.forEach(function(c){c.classList.add('on');});
+  document.querySelectorAll('.tab-btn,[role=tab]').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){caps.forEach(function(c){if(c.offsetParent)c.classList.add('on');});},400);});});
+}
+</script>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest('a[href="#pending-link"]');if(!a)return;e.preventDefault();if(typeof openTelegram==='function')openTelegram();});
 </script>
 </body>
 </html>
