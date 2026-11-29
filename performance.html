@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
-<title>Kognar Engine Performance: 185 Weeks of Live Results | Corvanta</title>
-<meta name="description" content="185 weeks of live Kognar Engine performance data since 2023: win-rate distribution, pair-by-pair results, streaks and risk metrics from Corvanta.">
+<title>Kognar Engine Performance: 185 Weeks of Tested Results | Corvanta</title>
+<meta name="description" content="185 weeks of backtested Kognar Engine performance: win-rate distribution, pair-by-pair results, streaks and risk metrics from Corvanta.">
 <link rel="canonical" href="https://vaneguardgroup.com/performance.html">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="theme-color" content="#E8ECF2">
@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="Kognar Engine by Corvanta">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Kognar Engine Performance">
-<meta property="og:description" content="185 weeks of live Kognar Engine performance data since 2023: win-rate distribution, pair-by-pair results, streaks and risk metrics from Corvanta.">
+<meta property="og:description" content="185 weeks of backtested Kognar Engine performance: win-rate distribution, pair-by-pair results, streaks and risk metrics from Corvanta.">
 <meta property="og:url" content="https://vaneguardgroup.com/performance.html">
 <meta property="og:image" content="https://vaneguardgroup.com/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="The Kognar Engine logo above the Corvanta wordmark">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kognar Engine Performance">
-<meta name="twitter:description" content="185 weeks of live Kognar Engine performance data since 2023: win-rate distribution, pair-by-pair results, streaks and risk metrics from Corvanta.">
+<meta name="twitter:description" content="185 weeks of backtested Kognar Engine performance: win-rate distribution, pair-by-pair results, streaks and risk metrics from Corvanta.">
 <meta name="twitter:image" content="https://vaneguardgroup.com/og-image.png">
 <meta name="twitter:image:alt" content="The Kognar Engine logo above the Corvanta wordmark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,7 +87,7 @@
       "@id": "https://vaneguardgroup.com/performance.html#webpage",
       "url": "https://vaneguardgroup.com/performance.html",
       "name": "Kognar Engine Performance",
-      "description": "185 weeks of live Kognar Engine performance data since 2023: win-rate distribution, pair-by-pair results, streaks and risk metrics from Corvanta.",
+      "description": "185 weeks of backtested Kognar Engine performance: win-rate distribution, pair-by-pair results, streaks and risk metrics from Corvanta.",
       "inLanguage": "en",
       "isPartOf": { "@id": "https://vaneguardgroup.com/#website" },
       "about": { "@id": "https://vaneguardgroup.com/#kognar-engine" },
@@ -583,7 +583,7 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
   .wrap{padding:0 18px}
   .sec-sub{font-size:15px}
   #stop{bottom:18px;right:18px;width:42px;height:42px}
-  .findit,.stepgrid,.stat-row,.pairs-grid,.perf-detail-grid,.ind-grid,.cards-row{grid-template-columns:1fr}
+  .findit,.stepgrid,.pairs-grid,.perf-detail-grid,.ind-grid,.cards-row{grid-template-columns:1fr}
 }
 /* narrowest phones: stack the lockup onto two lines rather than clipping it */
 @media(max-width:400px){
@@ -594,6 +594,44 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
 /* drawdown shown alongside any published win-rate figure */
 .dd-note{font-size:12px;line-height:1.65;color:var(--t3);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .dd-note a{color:var(--blu);font-weight:600}
+
+/* preview additions */
+.findit-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:640px){.findit-2{grid-template-columns:1fr}}
+.hm-panel{margin-top:1.6rem}
+.hm-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.hm-head .perf-panel-title{margin-bottom:0}
+.hm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.hm{min-width:720px}
+.hm-row{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:10px;margin-bottom:6px}
+.hm-yr{font-family:var(--mono);font-size:11.5px;color:var(--t3);font-weight:600}
+.hm-cells{display:grid;grid-template-columns:repeat(52,1fr);gap:3px}
+.hm-c{aspect-ratio:1;border-radius:3px;background:var(--blu);opacity:.85;transition:transform .15s,opacity .15s;cursor:default}
+.hm-c.a{background:var(--amber);opacity:1}
+.hm-c.m{background:var(--t4);opacity:1}
+.hm-c.e{background:transparent;border:1px dashed var(--line2);opacity:.6}
+.hm-c:not(.e):hover{transform:scale(1.5);opacity:1;position:relative;z-index:2}
+.hm-mo{display:grid;grid-template-columns:44px 1fr;gap:10px;margin-top:8px}
+.hm-mo-l{display:grid;grid-template-columns:repeat(12,1fr);font-family:var(--mono);font-size:10.5px;color:var(--t3)}
+.hm-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.hm-tip{font-size:12.5px;color:var(--t2);min-height:1.4em}
+
+.hm-wait .hm-c:not(.e){opacity:0}
+.hm-in .hm-c:not(.e){animation:hmPop .45s both}
+@keyframes hmPop{from{opacity:0;transform:scale(.3)}to{transform:scale(1)}}
+.hm-c.scan{transform:scale(1.3);opacity:1;box-shadow:0 0 0 1.5px #fff,0 0 0 3px var(--blu2);position:relative;z-index:2}
+.hm-live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blu2);margin-right:8px;vertical-align:middle;animation:hmBeat 1.4s infinite}
+@keyframes hmBeat{0%,100%{opacity:1}50%{opacity:.25}}
+
+.sig-line{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1200px,88%);height:1px;background:linear-gradient(90deg,transparent,var(--line2) 15%,var(--line2) 85%,transparent);pointer-events:none;z-index:1}
+.sig-line i{position:absolute;top:-1.5px;left:0;width:60px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--blu2),transparent);animation:sigRun 7s linear infinite;opacity:.8}
+@keyframes sigRun{from{left:0}to{left:calc(100% - 60px)}}
+@media(prefers-reduced-motion:reduce){.sig-line i{display:none}}
+
+.pw{position:relative;height:460px;margin-top:10px;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 98%);mask-image:radial-gradient(closest-side,#000 55%,transparent 98%)}
+.pw canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.pw-note{text-align:center;font-size:12px;color:var(--t3);margin-top:-6px}
+@media(max-width:640px){.pw{height:340px}}
 </style>
 </head>
 <body>
@@ -653,9 +691,9 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
   <div class="hero-beam" aria-hidden="true"></div>
   <div class="wrap">
     <div class="crumb"><a href="index.html">Home</a><span>/</span>Performance</div>
-    <span class="kicker">Track Record</span>
-    <h1 class="sec-title">Verified Consistency<br><span class="g">Data.</span></h1>
-    <p class="lede">185 weeks of live performance data since 2023. Not projections. Real week-by-week results from active accounts.</p>
+    <span class="kicker">Performance</span>
+    <h1 class="sec-title">185 Weeks of<br><span class="g">Tested Performance.</span></h1>
+    <p class="lede">Stress-tested across years of historical market data. Every week of testing is shown in full, including the weeks that missed.</p>
   </div>
 </header>
 <main id="main">
@@ -665,13 +703,15 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
     <div class="center rv">
       <span class="kicker">Powered by Kognar Engine</span>
       <h2 class="sec-title">Apex-Level Intelligence.<br><span class="g">Built for You.</span></h2>
-      <p class="sec-sub">Kognar Engine is Corvanta's flagship system, engineered with the precision of institutional trading infrastructure, now accessible to ambitious individuals. This is what produces the numbers below.</p>
+      <p class="sec-sub">Kognar Engine is Corvanta's flagship system, built on a disciplined, rules-based architecture and now accessible to ambitious individuals. This is the engine behind the figures below.</p>
     </div>
-    <div class="findit rv d1" style="margin-top:40px;grid-template-columns:repeat(2,1fr)">
+    <div class="pw rv d1"><canvas id="perfWeb" aria-label="Kognar Engine performance figures from 185 backtested weeks, connected to the core"></canvas></div>
+    <p class="pw-note">Figures from 185 backtested weeks. Hover a node to read it.</p>
+    <div class="findit findit-2 rv d1" style="margin-top:40px">
   <div class="card fi-card"><div class="ic" style="margin-bottom:16px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><div class="fi-title">Millisecond Execution</div><p class="fi-desc">Orders placed and managed the instant market conditions meet strategy criteria.</p></div>
-  <div class="card fi-card"><div class="ic" style="margin-bottom:16px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-3 12H6L3 7z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg></div><div class="fi-title">Gold (XAUUSD) Integration</div><p class="fi-desc">Packages from $1,000 include a dedicated Gold bot, one of the highest-return instruments available.</p></div>
+  <div class="card fi-card"><div class="ic" style="margin-bottom:16px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-3 12H6L3 7z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg></div><div class="fi-title">Gold (XAUUSD) Integration</div><p class="fi-desc">Packages from $1,100 trade Gold, one of the world's most actively traded markets. The flagship Gold engine arrives at Premium Pro.</p></div>
   <div class="card fi-card"><div class="ic" style="margin-bottom:16px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><div class="fi-title">Disciplined Risk Logic</div><p class="fi-desc">Automatic breakeven triggers and drawdown limits cap how far a losing run is allowed to go. They reduce exposure rather than remove risk.</p></div>
-  <div class="card fi-card"><div class="ic" style="margin-bottom:16px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg></div><div class="fi-title">Compounding Returns</div><p class="fi-desc">Weekly targets are structured to compound, so your returns grow as your account grows.</p></div>
+  <div class="card fi-card"><div class="ic" style="margin-bottom:16px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg></div><div class="fi-title">Risk That Scales</div><p class="fi-desc">Position sizing adapts to your account balance, so exposure stays proportionate as your account changes.</p></div>
 </div>
   </div>
 </section>
@@ -680,23 +720,49 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
   <div class="wrap">
     <div class="center rv">
       <span class="kicker">The Numbers</span>
-      <h2 class="sec-title">Week by Week.<br><span class="g">Three Years Running.</span></h2>
+      <h2 class="sec-title">Week by Week.<br><span class="g">Every Week Shown.</span></h2>
     </div>
+    <div class="rv d1" style="max-width:860px;margin:1.6rem auto 0;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);font-size:12.5px;line-height:1.65;color:var(--t3);text-align:left"><b style="color:var(--t2)">Performance disclaimer:</b> All figures are derived from historical backtesting and simulated market conditions. They are illustrations, not account statements, verified audits or guarantees. Past performance is not indicative of future results. Live outcomes vary with broker, spread, slippage, capital and configuration. Trading involves substantial risk of loss. <a href="legal.html#disclaimer" style="color:var(--blu);text-decoration:underline">See the full risk disclosure</a>.</div>
     <div class="stat-row rv d1">
-      <div class="stat-cell"><div class="stat-v green">84%</div><div class="stat-l">Overall Win Rate</div></div>
+      <div class="stat-cell"><div class="stat-v green">84%</div><div class="stat-l">Win Rate &middot; 185 Backtested Weeks</div></div>
       <div class="stat-cell"><div class="stat-v">156</div><div class="stat-l">Weeks Hit Target</div></div>
       <div class="stat-cell"><div class="stat-v blue">13</div><div class="stat-l">Weeks Above Target</div></div>
       <div class="stat-cell"><div class="stat-v">16</div><div class="stat-l">Weeks Below Target</div></div>
     </div>
+    <div class="card rv d1" style="margin-top:1.6rem;padding:20px 22px">
+      <div class="perf-panel-title" style="margin-bottom:10px">How to Read These Numbers</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;font-size:13px;line-height:1.6;color:var(--t3)">
+        <div><b style="color:var(--t2)">Hit target:</b> the week reached its weekly target.</div>
+        <div><b style="color:var(--t2)">Above target:</b> the week finished beyond its target.</div>
+        <div><b style="color:var(--t2)">Below target:</b> the week fell short of its target. That is not necessarily a losing week.</div>
+        <div><b style="color:var(--t2)">Win rate:</b> the share of tested weeks that hit target: 156 of 185.</div>
+      </div>
+    </div>
+    <div class="card perf-panel hm-panel rv d2">
+      <div class="hm-head">
+        <div class="perf-panel-title">185-Week Consistency Map</div>
+        <div class="perf-legend" style="margin:0">
+          <span><span class="leg-dot" style="background:var(--blu)"></span>Hit target</span>
+          <span><span class="leg-dot" style="background:var(--amber)"></span>Above target</span>
+          <span><span class="leg-dot" style="background:var(--t4)"></span>Below target</span>
+        </div>
+      </div>
+      <div class="hm-scroll"><div class="hm" id="heatmap" role="img" aria-label="Illustrative map of 185 backtested weeks: 156 hit target, 13 above target, 16 below target."></div></div>
+      <div class="hm-foot">
+        <div class="hm-tip" id="hmTip">Hover over a week to see its result.</div>
+        <p style="font-size:11.5px;color:var(--t3);margin:0">Illustrative layout of the 185-week distribution. One square per tested week.</p>
+      </div>
+    </div>
     <div class="perf-grid rv d2">
       <div class="card perf-panel">
-        <div class="perf-panel-title">Week-by-Week Results: 185 Weeks (Live Since 2023)</div>
+        <div class="perf-panel-title">Week-by-Week Results: 185 Tested Weeks</div>
         <div class="bar-chart" id="perfChart"></div>
         <div class="perf-legend">
           <span><span class="leg-dot" style="background:var(--blu)"></span>Hit Target (156 wks)</span>
           <span><span class="leg-dot" style="background:var(--amber)"></span>Above Target (13 wks)</span>
           <span><span class="leg-dot" style="background:var(--t4)"></span>Below Target (16 wks)</span>
         </div>
+        <p style="margin-top:10px;font-size:11.5px;color:var(--t3)">Illustrative layout of the 185-week distribution. Bar heights are indicative, not individual weekly returns.</p>
       </div>
       <div class="card perf-panel">
         <div class="perf-panel-title">Win Rate Distribution</div>
@@ -718,7 +784,7 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
       </div>
     </div>
     <div class="center rv d3" style="margin-top:2.5rem">
-      <p class="perf-panel-title" style="margin-bottom:0">Top Performing Pairs</p>
+      <p class="perf-panel-title" style="margin-bottom:0">Most-Traded Pairs</p>
     </div>
     <div class="pairs-grid rv d3">
       <div class="card pair-card">
@@ -763,7 +829,7 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
     </div>
     <div class="perf-detail-grid rv d4">
       <div class="card pd-card"><div class="ic" style="margin:0 auto 12px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M20 8h-5M20 8v5"/></svg></div><div class="pd-val green">7 Weeks</div><div class="pd-lbl">Best Consecutive Win Streak</div></div>
-      <div class="card pd-card"><div class="ic" style="margin:0 auto 12px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div class="pd-val">Since 2023</div><div class="pd-lbl">Live Trading Start Date</div></div>
+      <div class="card pd-card"><div class="ic" style="margin:0 auto 12px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div class="pd-val">Since 2023</div><div class="pd-lbl">Test Data From</div></div>
       <div class="card pd-card"><div class="ic" style="margin:0 auto 12px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></div><div class="pd-val">MT5 / MT4</div><div class="pd-lbl">Trading Platform</div></div>
     </div>
 
@@ -771,25 +837,26 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
     <div class="center rv d2" style="margin-top:3.5rem">
       <span class="kicker">Deeper Metrics</span>
       <h3 class="sec-title" style="font-size:clamp(24px,3.2vw,36px)">Beyond the Win Rate.</h3>
-      <p class="sec-sub">Risk, return and consistency figures from the live accounts.</p>
+      <p class="sec-sub">Risk first, then return and consistency, all from the same backtest.</p>
     </div>
     <div class="metric-grid rv d2">
-      <div class="metric"><div class="stat-v green">3.1%</div><div class="stat-l">Average Weekly Gain</div></div>
       <div class="metric"><div class="stat-v ">2%</div><div class="stat-l">Average Drawdown</div></div>
-      <div class="metric"><div class="stat-v ">7.32%</div><div class="stat-l">Monthly Drawdown</div></div>
+      <div class="metric"><div class="stat-v ">7.32%</div><div class="stat-l">Worst Monthly Drawdown</div></div>
+      <div class="metric"><div class="stat-v green">3.1%</div><div class="stat-l">Average Weekly Gain (Backtest)</div></div>
       <div class="metric"><div class="stat-v ">37</div><div class="stat-l">Average Trades per Week</div></div>
       <div class="metric"><div class="stat-v ">3 hours</div><div class="stat-l">Average Hold Time</div></div>
       <div class="metric"><div class="stat-v ">February</div><div class="stat-l">Best Month</div></div>
       <div class="metric"><div class="stat-v ">June</div><div class="stat-l">Worst Month</div></div>
       <div class="metric"><div class="stat-v green">7 weeks</div><div class="stat-l">Best Win Streak</div></div>
-      <div class="metric"><div class="stat-v ">2023</div><div class="stat-l">Live Since</div></div>
+      <div class="metric"><div class="stat-v ">2023</div><div class="stat-l">Test Data From</div></div>
       <div class="metric"><div class="stat-v ">MT5 / MT4</div><div class="stat-l">Platforms</div></div>
     </div>
 
     <div class="rv d3" style="margin-top:3rem">
       <div class="card perf-panel">
-        <div class="perf-panel-title">Monthly Returns</div>
+        <div class="perf-panel-title">Monthly Returns: Historical Simulation</div>
         <div class="months"><div class="mo"><b>Jan</b><span>21%</span></div><div class="mo"><b>Feb</b><span>33%</span></div><div class="mo"><b>Mar</b><span>8%</span></div><div class="mo"><b>Apr</b><span>14%</span></div><div class="mo"><b>May</b><span>18%</span></div><div class="mo"><b>Jun</b><span>2%</span></div><div class="mo"><b>Jul</b><span>26%</span></div><div class="mo"><b>Aug</b><span>29%</span></div><div class="mo"><b>Sep</b><span>19%</span></div><div class="mo"><b>Oct</b><span>11%</span></div><div class="mo"><b>Nov</b><span>13%</span></div><div class="mo"><b>Dec</b><span>24%</span></div></div>
+        <p style="margin-top:12px;font-size:11.5px;line-height:1.6;color:var(--t3)">Results reflect backtesting across varied market conditions and parameter sets. Individual months are not one continuous account, and exceptional months should not be expected to repeat.</p>
       </div>
     </div>
 
@@ -799,7 +866,7 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
 <section class="cta-band">
   <div class="wrap center">
     <div class="rv"><span class="kicker">Ready?</span></div>
-    <h2 class="sec-title rv d1" style="font-size:clamp(28px,4vw,44px)">Put These Numbers<br><span class="g">to Work.</span></h2>
+    <h2 class="sec-title rv d1" style="font-size:clamp(28px,4vw,44px)">Find the Configuration<br><span class="g">That Fits You.</span></h2>
     <div class="rv d2 cta-row">
       <a class="btn btn-g btn-lg" href="packages.html">See the Packages <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-o btn-lg" href="explore.html">Why Automation Wins</a>
@@ -808,16 +875,16 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
 </section>
 </main>
 <footer class="zone-dark" style="background:#04101F">
-  <div class="f-sphere" aria-hidden="true"><canvas class="pv-orb" data-density="380" data-speed=".4" aria-label="Kognar Engine rotating sphere"></canvas></div>
+  <div class="f-sphere" aria-hidden="true"><canvas data-kweb="footer" style="width:100%;height:100%;display:block"></canvas></div>
   <div class="wrap">
     <div class="f-grid">
       <div class="f-brand">
         <div class="f-logo"><img src="kognar-engine-icon.svg" width="34" height="34" loading="lazy" decoding="async" alt="Kognar Engine logo"><span class="f-name">KOGNAR ENGINE BY CORVANTA</span></div>
         <div class="f-motto">Trade Smarter</div>
-        <p class="f-desc">Intelligent automated trading systems built for ambitious individuals serious about long-term wealth creation.</p>
+        <p class="f-desc">Intelligent automated trading systems built for ambitious individuals serious about disciplined, long-term trading.</p>
         <div class="f-social">
           <a href="https://t.me/cateb007" target="_blank" rel="noopener" class="f-soc" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.48 14.697l-2.95-.924c-.64-.203-.655-.64.136-.948l11.57-4.46c.532-.194.998.13.826.883z"/></svg></a>
-          <a href="mailto:corvantasupportteam@gmail.com" class="f-soc" aria-label="Email support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></a>
+          <a href="mailto:corvantasupportteam@gmail.com?subject=Kognar%20Engine%20enquiry" class="f-soc" aria-label="Email support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></a>
         </div>
       </div>
       <div>
@@ -830,19 +897,19 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
       </div>
       <div>
         <p class="f-h">Support</p>
-        <ul class="f-ls"><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#contact">Contact Us</a></li><li><a href="https://t.me/cateb007" target="_blank">Telegram</a></li><li><a href="mailto:corvantasupportteam@gmail.com">Email Support</a></li></ul>
+        <ul class="f-ls"><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#contact">Contact Us</a></li><li><a href="https://t.me/cateb007" target="_blank">Telegram</a></li><li><a href="mailto:corvantasupportteam@gmail.com?subject=Kognar%20Engine%20enquiry">Email Support</a></li></ul>
       </div>
       <div>
         <p class="f-h">Legal</p>
-        <ul class="f-ls"><li><a href="legal.html">Terms of Service</a></li><li><a href="legal.html">Privacy Policy</a></li><li><a href="legal.html">Risk Disclaimer</a></li><li><a href="legal.html">License Agreement</a></li></ul>
+        <ul class="f-ls"><li><a href="legal.html#terms">Terms of Service</a></li><li><a href="legal.html#privacy">Privacy Policy</a></li><li><a href="legal.html#disclaimer">Risk Disclaimer</a></li><li><a href="legal.html#licence">Licence Agreement</a></li><li><a href="legal.html#refund">Refund &amp; Chargeback</a></li></ul>
       </div>
     </div>
     <div class="f-btm">
       <div class="f-brandline">
         <img class="f-wordmark" src="corvanta-wordmark-dark.svg" width="760" height="180" loading="lazy" decoding="async" alt="Corvanta wordmark">
-        <p class="f-copy">&copy; 2025 Corvanta. All rights reserved. Kognar Engine is built and operated by Corvanta.</p>
+        <p class="f-copy">&copy; 2026 Corvanta. All rights reserved. Kognar Engine is built and operated by Corvanta, a software company of Vaneguard Group.</p>
       </div>
-      <p class="f-mini">Risk Disclaimer: Trading in financial markets involves substantial risk of loss and is not suitable for all investors. Automated trading systems do not guarantee profits. Past performance is not indicative of future results. Weekly targets are based on historical data, and actual results may vary. "Below target" weeks indicate the bot did not reach its full weekly target but did not necessarily result in a net loss. Only invest capital you can afford to lose. Corvanta does not provide regulated financial advice.</p>
+      <p class="f-mini">Risk Disclaimer: Trading in financial markets involves substantial risk of loss and is not suitable for all investors. Automated trading systems do not guarantee profits. Past performance is not indicative of future results. Performance figures shown on this site are derived from historical backtesting and simulated market conditions, and live results will vary. "Below target" weeks indicate the bot did not reach its full weekly target but did not necessarily result in a net loss. Only invest capital you can afford to lose. Corvanta does not provide regulated financial advice.</p>
     </div>
   </div>
 </footer>
@@ -1183,13 +1250,33 @@ document.addEventListener('DOMContentLoaded',function(){
     else if(aboveAt.includes(i)&&ac<13){seq.push('a');ac++;}
     else{seq.push('w');wc++;}
   }
+
+  /* consistency heatmap */
+  var hmEl=document.getElementById('heatmap');
+  if(hmEl){
+    var years=[2023,2024,2025,2026],labels={w:'Hit target',a:'Above target',m:'Below target'},html='';
+    years.forEach(function(y,yi){
+      html+='<div class="hm-row"><div class="hm-yr">'+y+'</div><div class="hm-cells">';
+      for(var k=0;k<52;k++){
+        var idx=yi*52+k;
+        if(idx<seq.length){html+='<div class="hm-c '+seq[idx]+'" data-t="'+y+' &middot; Week '+(k+1)+' &middot; '+labels[seq[idx]]+'"></div>';}
+        else{html+='<div class="hm-c e"></div>';}
+      }
+      html+='</div></div>';
+    });
+    html+='<div class="hm-mo"><div></div><div class="hm-mo-l"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div>';
+    hmEl.innerHTML=html;
+    var tip=document.getElementById('hmTip');
+    hmEl.addEventListener('mouseover',function(e){var t=e.target.getAttribute&&e.target.getAttribute('data-t');if(t&&tip)tip.innerHTML=t;});
+    hmEl.addEventListener('click',function(e){var t=e.target.getAttribute&&e.target.getAttribute('data-t');if(t&&tip)tip.innerHTML=t;});
+  }
   function spread(i,lo,hi){var x=Math.sin(i*12.9898)*43758.5453;x=x-Math.floor(x);return lo+x*(hi-lo);}
   var heights=seq.map(function(t,i){return t==='w'?spread(i,52,88):t==='a'?spread(i,87,99):spread(i,15,35);});
 
   var perfEl=document.getElementById('perfChart');
   if(perfEl){
     perfEl.setAttribute('role','img');
-    perfEl.setAttribute('aria-label','185 weeks of results: 156 weeks hit target, 13 weeks above target, 16 weeks below target.');
+    perfEl.setAttribute('aria-label','Illustrative layout of 185 backtested weeks: 156 weeks hit target, 13 weeks above target, 16 weeks below target.');
     seq.forEach(function(t,i){
       var b=document.createElement('div');
       b.className='pc-bar '+t;
@@ -1230,6 +1317,53 @@ document.addEventListener('DOMContentLoaded',function(){
     growObs.observe(chart);
   });
 
+});
+</script>
+<script>
+{
+  /* heatmap: draw-in, then a scanning cursor */
+  var hm=document.getElementById('heatmap'),tip=document.getElementById('hmTip');
+  if(hm){
+    var cells=[].slice.call(hm.querySelectorAll('.hm-c:not(.e)')),reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,idx=0,paused=false;
+    if(!reduce){hm.classList.add('hm-wait');
+      new IntersectionObserver(function(es,o){if(es[0].isIntersecting){cells=[].slice.call(hm.querySelectorAll('.hm-c:not(.e)'));if(!cells.length)return;o.disconnect();cells.forEach(function(c,i){c.style.animationDelay=(i*9)+'ms';});hm.classList.remove('hm-wait');hm.classList.add('hm-in');setTimeout(function(){hm.classList.remove('hm-in');scan();},cells.length*9+700);}},{threshold:.3}).observe(hm);}
+    hm.addEventListener('mouseenter',function(){paused=true;cells.forEach(function(c){c.classList.remove('scan');});});
+    hm.addEventListener('mouseleave',function(){paused=false;});
+    function scan(){if(!paused&&cells.length){cells.forEach(function(c){c.classList.remove('scan');});var c=cells[idx];c.classList.add('scan');if(tip)tip.innerHTML='<span class="hm-live"></span>Scanning: '+c.getAttribute('data-t');idx=(idx+1)%cells.length;}setTimeout(scan,650);}
+  }
+}
+</script>
+<script>
+{
+  /* count-up on headline figures */
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=[].slice.call(document.querySelectorAll('.stat-v,.trust-num'));
+  function run(el){var raw=el.textContent.trim(),m=raw.match(/^([^0-9]*)([0-9][0-9,]*\.?[0-9]*)(.*)$/);if(!m||reduce)return;
+    var pre=m[1],num=m[2],suf=m[3],dec=(num.split('.')[1]||'').length,val=parseFloat(num.replace(/,/g,'')),t0=null;
+    if(val>=1900&&val<=2100)return;
+    function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-p,3),v=(val*e).toFixed(dec);
+      el.textContent=pre+(num.indexOf(',')>-1?Number(v).toLocaleString('en-US'):v)+suf;if(p<1)requestAnimationFrame(step);else el.textContent=raw;}
+    requestAnimationFrame(step);}
+  if('IntersectionObserver' in window){var cuObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);cuObs.unobserve(e.target);}});},{threshold:.6});els.forEach(function(el){cuObs.observe(el);});}
+}
+</script>
+<script>
+{
+  var ss=[].slice.call(document.querySelectorAll('main section'));
+  ss.forEach(function(sec,n){if(n===0)return;var p=sec.previousElementSibling;if(!p||p.tagName!=='SECTION')return;
+    if(sec.classList.contains('zone-dark')||p.classList.contains('zone-dark')||sec.classList.contains('cta-band'))return;
+    var d=document.createElement('div');d.className='sig-line';d.setAttribute('aria-hidden','true');d.innerHTML='<i style="animation-delay:-'+(n*1.7)+'s"></i>';sec.insertBefore(d,sec.firstChild);});
+}
+</script>
+<script src="kweb.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var c=document.getElementById('perfWeb');if(!c||!window.KWeb)return;
+  KWeb(c,{theme:'light',interactive:true,coreLabel:'185 WEEKS',scale:.42,cycle:2600,spread:5,dim:.55,dust:110,dustSpread:.45,nodes:[
+    {v:'84%',l:'Backtested win rate',k:'Result'},{v:'156',l:'Weeks hit target',k:'Result'},{v:'13',l:'Weeks above target',k:'Result'},{v:'16',l:'Weeks below target',k:'Risk'},
+    {v:'2%',l:'Average drawdown',k:'Risk'},{v:'7.32%',l:'Worst monthly drawdown',k:'Risk'},{v:'3.1%',l:'Average weekly gain (backtest)',k:'Result'},
+    {v:'85%',l:'XAUUSD win rate',k:'Market'},{v:'82%',l:'GBPJPY win rate',k:'Pair'},{v:'81.1%',l:'EURUSD win rate',k:'Pair'},
+    {v:'37',l:'Average trades per week',k:'Intelligence'},{v:'3 hours',l:'Average hold time',k:'Intelligence'},{v:'7 weeks',l:'Best win streak',k:'Intelligence'},{v:'Since 2023',l:'Test data from',k:'Control'}]});
 });
 </script>
 </body>
