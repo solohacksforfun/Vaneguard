@@ -64,7 +64,7 @@ addEventListener('keydown',function(e){
   var o=document.getElementById('modalOverlay');
   if(e.key==='Escape'&&o&&o.classList.contains('open')) closeModal();
 });
-function openTelegram(){window.open('https://t.me/cateb007','_blank');}
+function openTelegram(){window.open('https://t.me/automatedsupportcorp','_blank');}
 function toggleFaq(btn){
   var item=btn.parentElement, open=item.classList.contains('open');
   document.querySelectorAll('.faq-item').forEach(function(i){
@@ -78,7 +78,7 @@ function toggleFaq(btn){
    the visitor's email client, or the clipboard. Nothing is posted from
    this page, so the visitor always sees exactly what gets sent. */
 (function(){
-  var TG='https://t.me/cateb007';
+  var TG='https://t.me/automatedsupportcorp';
   /* Live support inbox. Also appears as mailto: links in the contact block and
      the footer; change all of them together. */
   var MAIL='corvantasupportteam@gmail.com';
