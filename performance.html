@@ -624,8 +624,9 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
 @keyframes hmBeat{0%,100%{opacity:1}50%{opacity:.25}}
 
 .sig-line{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1200px,88%);height:1px;background:linear-gradient(90deg,transparent,var(--line2) 15%,var(--line2) 85%,transparent);pointer-events:none;z-index:1}
-.sig-line i{position:absolute;top:-1.5px;left:0;width:60px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--blu2),transparent);animation:sigRun 7s linear infinite;opacity:.8}
-@keyframes sigRun{from{left:0}to{left:calc(100% - 60px)}}
+.sig-line i{position:absolute;top:-1.5px;left:0;width:calc(100% - 60px);height:4px;animation:sigRun 7s linear infinite;will-change:transform;opacity:.8}
+.sig-line i::after{content:"";position:absolute;top:0;right:-60px;width:60px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--blu2),transparent)}
+@keyframes sigRun{from{transform:translateX(-100%)}to{transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){.sig-line i{display:none}}
 
 .pw{position:relative;height:460px;margin-top:10px;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 98%);mask-image:radial-gradient(closest-side,#000 55%,transparent 98%)}
@@ -792,7 +793,7 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
         <div class="pair-chart">
           <div class="tradingview-widget-container">
             <div class="tradingview-widget-container__widget"></div>
-            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+            <script type="text/plain" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js">
             {"symbol":"OANDA:XAUUSD","width":"100%","height":150,"locale":"en","dateRange":"1D","colorTheme":"light","isTransparent":true,"autosize":false,"largeChartUrl":""}
             </script>
           </div>
@@ -805,7 +806,7 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
         <div class="pair-chart">
           <div class="tradingview-widget-container">
             <div class="tradingview-widget-container__widget"></div>
-            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+            <script type="text/plain" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js">
             {"symbol":"FX:EURUSD","width":"100%","height":150,"locale":"en","dateRange":"1D","colorTheme":"light","isTransparent":true,"autosize":false,"largeChartUrl":""}
             </script>
           </div>
@@ -818,7 +819,7 @@ canvas.pv-orb{display:block;width:100%;height:100%;background:transparent;outlin
         <div class="pair-chart">
           <div class="tradingview-widget-container">
             <div class="tradingview-widget-container__widget"></div>
-            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+            <script type="text/plain" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js">
             {"symbol":"FX:GBPJPY","width":"100%","height":150,"locale":"en","dateRange":"1D","colorTheme":"light","isTransparent":true,"autosize":false,"largeChartUrl":""}
             </script>
           </div>
@@ -1365,6 +1366,19 @@ document.addEventListener('DOMContentLoaded',function(){
     {v:'85%',l:'XAUUSD win rate',k:'Market'},{v:'82%',l:'GBPJPY win rate',k:'Pair'},{v:'81.1%',l:'EURUSD win rate',k:'Pair'},
     {v:'37',l:'Average trades per week',k:'Intelligence'},{v:'3 hours',l:'Average hold time',k:'Intelligence'},{v:'7 weeks',l:'Best win streak',k:'Intelligence'},{v:'Since 2023',l:'Test data from',k:'Control'}]});
 });
+</script>
+<script>
+{
+  /* TradingView widgets load after the page is showing; charts further down load when scrolled near */
+  function tvLoad(ph){if(!ph.parentNode)return;var s=document.createElement('script');s.src=ph.getAttribute('data-tv-src');s.async=true;s.text=ph.text;ph.parentNode.replaceChild(s,ph);}
+  function go(){var ph=[].slice.call(document.querySelectorAll('script[data-tv-src]'));
+    var near=ph.filter(function(p){return p.closest('.hero,.hero-ticker');}),far=ph.filter(function(p){return near.indexOf(p)<0;});
+    near.forEach(tvLoad);
+    if(!far.length)return;
+    if('IntersectionObserver' in window){var tvIo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){tvIo.unobserve(e.target);var p=e.target.querySelector('script[data-tv-src]');if(p)tvLoad(p);}});},{rootMargin:'400px 0px'});far.forEach(function(p){tvIo.observe(p.parentNode);});}
+    else far.forEach(tvLoad);}
+  if(document.readyState==='complete')setTimeout(go,200);else addEventListener('load',function(){setTimeout(go,200);});
+}
 </script>
 </body>
 </html>
